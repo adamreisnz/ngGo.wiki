@@ -1,5 +1,5 @@
-|[[◄ Player|Player]]|[[Board theming ►|Board theming]]|
+|[[◄ Player|Player]]|[[Board theme ►|Board theme]]|
 |---|---:|
 
-|[[◄ Player|Player]]|[[Board theming ►|Board theming]]|
+|[[◄ Player|Player]]|[[Board theme ►|Board theme]]|
 |---|---:|
