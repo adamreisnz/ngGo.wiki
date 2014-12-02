@@ -1,4 +1,4 @@
-|[[◄ Back (Home)|Home]]|[[Next (Quickstart) ►|Quickstart]]|
+|[[◄ Home|Home]]|[[Quickstart ►|Quickstart]]|
 |---|---:|
 
 ## Requirements
@@ -9,5 +9,5 @@ The ngGo library source code files can simply be included in your own project bu
 
 Alternatively, if you just want to use the library as is, all you need to include is the minified file ngGo.min.js from the build directory. The file ngGo.css contains basic required CSS instructions for the player and board.
 
-|[[◄ Back (Home)|Home]]|[[Next (Quickstart) ►|Quickstart]]|
+|[[◄ Home|Home]]|[[Quickstart ►|Quickstart]]|
 |---|---:|
