@@ -1,4 +1,4 @@
-|[[Next (Installation) ►|Installation]]|
+|[[Installation ►|Installation]]|
 |---:|
 
 ## About
@@ -11,5 +11,5 @@ This wiki contains the documentation for the ngGo library.
 + [[Board|Board]]
 + [[BoardTheme|BoardTheme]]
 
-|[[Next (Installation) ►|Installation]]|
+|[[Installation ►|Installation]]|
 |---:|
