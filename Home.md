@@ -10,6 +10,3 @@ This wiki contains the documentation for the ngGo library.
 + [[Player|Player]]
 + [[Board|Board]]
 + [[Board theme|Board theme]]
-
-|[[Installation ►|Installation]]|
-|---:|
