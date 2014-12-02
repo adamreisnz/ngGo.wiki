@@ -1,7 +1,7 @@
 |[[◄ Installation|Installation]]|[[Player ►|Player]]|
 |---|---:|
 
-## Modules
+## Dependencies
 To get started with the ngGo Player, you have to include the main Player module as well as any required Player Modes in your application dependencies:
 
 ````javascript
