@@ -30,7 +30,6 @@ Once the modules are included, you can set any global configuration via the Play
 angular.module('MyApp').config(function(
     PlayerProvider, BoardProvider, BoardThemeProvider
 ) {
-
         //Default player configuration
         PlayerProvider.setConfig({
             arrowKeysNavigation: true,
