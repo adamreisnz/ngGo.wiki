@@ -1,4 +1,4 @@
-[[Next (Player API) ►|Player API]]
+[[◄ Back (Installation)|Installation]] - [[Next (Player) ►|Player]]
 
 ## Modules
 To get started with the ngGo Player, you have to include the main Player module as well as any required Player Modes in your application dependencies:
@@ -68,3 +68,5 @@ angular.module('MyApp').controller('MyController', function($http, Player) {
 ````
 
 The Player will accept and auto-detect any supported game record format, e.g. SGF, JGF or a pre-created GameRecord instance. SGF or JGF data is parsed and converted into a GameRecord instance.
+
+[[◄ Back (Installation)|Installation]] - [[Next (Player) ►|Player]]
