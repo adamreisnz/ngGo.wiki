@@ -28,23 +28,27 @@ Once the modules are included, you can set any global configuration via the Play
 
 ````javascript
 angular.module('MyApp').config(function(
-	PlayerProvider, BoardProvider, BoardThemeProvider
+    PlayerProvider, BoardProvider, BoardThemeProvider
 ) {
 
-	//Player configuration
-	PlayerProvider.setConfig({
+        //Default player configuration
+        PlayerProvider.setConfig({
+            arrowKeysNavigation: true,
+            scrollWheelNavigation: false
+        });
 
-	});
+        //Default board configuration
+        BoardProvider.setConfig({
+            defaultSize: 19,
+            coordinates: false
+        });
 
-	//Board configuration
-	BoardProvider.setConfig({
-
-	});
-
-	//Set board theme defaults
-	BoardThemeProvider.setTheme({
-	    font: 'Calibri, Arial, helvetica, sans-serif'
-	});
+        //Default board theme
+        BoardThemeProvider.setTheme({
+            markupVariationColor: 'rgba(86,114,30,0.9)',
+            stoneStyle: 'shell',
+            stoneShadow: false
+        });
     });
 });
 ````
