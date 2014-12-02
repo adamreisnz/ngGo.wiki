@@ -9,6 +9,8 @@ The ngGo library source code files can simply be included in your own project bu
 Alternatively, if you just want to use the library as is, all you need to include is the minified file ngGo.min.js from the build directory. The file ngGo.css contains basic required CSS instructions for the player and board.
 
 ## Usage
+
+### Modules
 To get started with the ngGo Player, you have to include the main Player module as well as any required Player Modes in your application dependencies:
 
 ````javascript
@@ -24,7 +26,8 @@ angular.module('MyApp', [
 ]);
 ````
 
-Once the modules are included, you can set any global configuration via the Player, Board and BoardTheme providers:
+### Configuration
+Once the modules are included, you can set any global configuration via the Player, Board and BoardTheme providers. This step is optional, as the modules are all provided with sensible default settings.
 
 ````javascript
 angular.module('MyApp').config(function(
@@ -52,7 +55,8 @@ angular.module('MyApp').config(function(
 });
 ````
 
-Next, in your application HTML, create the required HTML for the Player and Board:
+### HTML
+In your application HTML, create the required HTML structure for the Player and Board:
 
 ````html
 <player mode="edit" tool="markup" last-move-marker="circle">
@@ -62,7 +66,8 @@ Next, in your application HTML, create the required HTML for the Player and Boar
 
 Using specific attributes, you can override some of the global configuration settings per Player/Board instance, for example the starting mode/tool, last move marker, etc.
 
-Lastly, in your controller, include the Player as a dependency and load it up with some game data:
+### Controller
+In your controller, include the Player as a dependency and load it up with some game data:
 
 ````javascript
 angular.module('MyApp').controller('MyController', function($http, Player) {
