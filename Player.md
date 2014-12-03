@@ -5,7 +5,7 @@ The player brings a Go board to life and allows a user to interact with it. It h
 
 Unless you want to display a static board position, this is the class you'd use by default.
 
-## HTML
+## Usage
 To use the player, you need to create some HTML for the player directive to trigger. In your template, create the desired HTML structure for the board, and then encase it with the player tag:
 
 ````html
@@ -15,6 +15,18 @@ To use the player, you need to create some HTML for the player directive to trig
 ````
 
 The player directive will take care of the rest and link the player to the encapsulated board.
+
+To interact with the player in your application controllers, simply load the Player class as a dependency:
+
+````javascript
+angular.module('MyApp').controller('MyController', function($http, Player) {
+
+    //Get game record data from a remote source
+    $http.get('/path/to/sgf/or/jgf').success(function(data) {
+        Player.load(data);
+    });
+});
+````
 
 ## Configuration
 The player can be configured in two ways: via the PlayerProvider during the application configuration phase or via attributes on the HTML element. Attributes on the HTML element will override any settings provided via the PlayerProvider, while settings passed to the PlayerProvider will override any default player settings. Not all settings can be configured via attributes.
