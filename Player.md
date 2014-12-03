@@ -61,7 +61,7 @@ angular.module('MyApp').config(function(
 Using attributes, some of the player settings can be configured as follows:
 
 ````html
-<player mode="edit" tool="markup" last-move-marker="circle" variation-markup="true">
+<player mode="replay" tool="move" variation-markup="true">
 	<board coordinates="true"></board>
 </player>
 ````
