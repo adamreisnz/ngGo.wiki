@@ -72,6 +72,33 @@ The following settings can currently be set using attributes:
 |coordinates|coordinates|
 |defaultSize|size|
 
+#### Using the board API
+Some of the board configuration options are exposed via the board API:
+
+````javascript
+//Set the board size
+Board.setSize(w, h);
+
+//Set the board section
+Board.setSection({
+    top: 0,
+    left: 5,
+    bottom: 0,
+    right: 0
+});
+
+//Set or reset the board margin
+Board.setMargin(0.1);
+Board.resetMargin();
+
+//Toggle board coordinates
+Board.toggleCoordinates();
+
+//Explicitly turn board coordinates on or off
+Board.toggleCoordinates(true);
+Board.toggleCoordinates(false);
+````
+
 ## Theme
 The board theme is fully customizable using either the BoardThemeProvider (globally) or the board theme instance (per individual board). 
 
