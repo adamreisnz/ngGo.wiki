@@ -30,7 +30,9 @@ angular.module('MyApp')
 ````
 
 ## Configuration
-The player can be configured in two ways: via the PlayerProvider during the application configuration phase or via attributes on the HTML element. Attributes on the HTML element will override any settings provided via the PlayerProvider, while settings passed to the PlayerProvider will override any default player settings. Not all settings can be configured via attributes.
+The player can be configured in three ways: via the PlayerProvider during the application configuration phase, via attributes on the HTML element or in real-time via the player API. 
+
+Attributes on the HTML element will override any settings provided via the PlayerProvider, while settings passed to the PlayerProvider will override any default player settings. Not all settings can be configured via attributes.
 
 #### Available settings
 The following player settings are available:
