@@ -72,5 +72,68 @@ The following settings can currently be set using attributes:
 |coordinates|coordinates|
 |defaultSize|size|
 
+## Theme
+The board theme is fully customizable using either the BoardThemeProvider (globally) or the board theme instance (per individual board).
+
+#### Using the BoardThemeProvider
+Using the BoardThemeProvider, any of the available board theme aspects can be configured as follows:
+
+````javascript
+angular.module('MyApp').config(function(
+    BoardThemeProvider
+) {
+        //Board theme
+        BoardThemeProvider.setConfig({
+            markupVariationColor: 'rgba(86,114,30,0.9)',
+            stoneStyle: 'shell',
+            stoneShadow: true
+        });
+    });
+});
+````
+
+#### Using the board theme instance
+Each board instance is automatically assigned a board theme instance which can be used to manipulate the board theme for that board in real-time:
+
+````javascript
+angular.module('MyApp')
+    .controller('MyController', function($scope) {
+
+    //The board theme instance is attached to the board instance
+    $scope.Board.theme.set('stoneStyle', 'mono');
+    $scope.Board.theme.reset();
+});
+````
+
+You can also create your own pre-defined board theme instance real-time and feed it to a board instance:
+
+````javascript
+angular.module('MyApp')
+    .controller('MyController', function($scope, BoardTheme) {
+
+    //Create our own board theme
+    var myTheme = new BoardTheme({
+        stoneStyle: 'mono',
+        stoneColorMonoBlack: '#f00',
+	stoneColorMonoWhite: '#0f0'
+    });
+
+    //Feed it to the board
+    $scope.Board.setTheme(myTheme);
+});
+````
+
+#### Board background
+To set the background of your board, simply use CSS:
+
+````css
+player {
+    .box-shadow(0 0 15px rgba(60,30,20,0.3));
+}
+board {
+    background: url('assets/images/board.jpg');
+}
+````
+
 |[[◄ Quickstart|Quickstart]]|[[Player ►|Player]]|
 |---|---:|
