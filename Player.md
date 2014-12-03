@@ -102,6 +102,40 @@ The following settings can currently be set using attributes:
 |variationMarkup|variation-markup|
 |solutionPaths|solution-paths|
 
+#### Using the player API
+Some configuration settings can be controlled in real-time using the player API:
+
+````javascript
+//Switch player mode
+Player.switchMode('solve');
+
+//Switch player tool
+Player.switchTool('score');
+
+//Toggle or explicitly set arrow keys navigation
+Player.toggleArrowKeysNavigation();
+Player.toggleArrowKeysNavigation(true);
+
+//Toggle or explicitly set scroll wheel navigation
+Player.toggleScrollWheelNavigation();
+Player.toggleScrollWheelNavigation(true);
+
+//Toggle or explicitly set last move marking
+Player.toggleMarkLastMove();
+Player.toggleMarkLastMove(true);
+
+//Set the last move marker
+Player.setLastMoveMarker('triangle');
+
+//Toggle or explicitly set variation marking
+Player.toggleVariationMarkup();
+Player.toggleVariationMarkup(false);
+
+//Toggle or explicitly set solution path displaying
+Player.toggleSolutionPaths();
+Player.toggleSolutionPaths(true);
+````
+
 ## Events
 The player emits a variety of events, both events that are triggered by the player and events that are triggered by a user interacting with the player element. By default, the following event listeners are applied to the player HTML element:
 
