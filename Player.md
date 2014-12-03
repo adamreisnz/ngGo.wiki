@@ -24,7 +24,13 @@ angular.module('MyApp')
 
     //Get game record data from a remote source
     $http.get('/path/to/sgf/or/jgf').success(function(data) {
-        Player.load(data);
+
+        //Load data into the player. It auto detects the format.
+        if (Player.load(data)) {
+
+            //Start auto playing the moves
+            Player.play();
+        }
     });
 });
 ````
