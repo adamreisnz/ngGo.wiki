@@ -1,7 +1,7 @@
 |[[◄ Board|Board]]|
 |---|
 
-The player brings a Go board to life and allows a user to interact with it. It handles user input according to the active player mode, it controls objects being added to and removed from the board, it can load game records and it is used to navigate existing game records.
+The player class brings a Go board to life and allows a user to interact with it. It handles user input according to the active player mode, it controls objects being added to and removed from the board, it can load game records and it is used to navigate existing game records.
 
 Unless you want to display a static board position, this is the class you'd use by default.
 
