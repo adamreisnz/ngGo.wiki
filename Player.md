@@ -17,15 +17,15 @@ To use the player, you need to create some HTML for the player directive to trig
 The player directive will take care of the rest and link the player to the encapsulated board.
 
 ## Configuration
-The player can be configured in two ways: via attributes on the element, or via the PlayerProvider during the application configuration phase. Attributes on the element will override any settings provided via the PlayerProvider, while settings passed to the PlayerProvider will override any default player settings.
+The player can be configured in two ways: via the PlayerProvider during the application configuration phase or via attributes on the HTML element. Attributes on the HTML element will override any settings provided via the PlayerProvider, while settings passed to the PlayerProvider will override any default player settings. Not all settings can be configured via attributes.
 
 #### Available settings
-The following settings are available:
+The following player settings are available:
 
 |Setting|Default|Description|
 |---------|-----|-----------|
-|mode|replay|Sets the initial player mode to the specified mode.|
-|tool|move|Sets the initial player tool to activate.|
+|defaultMode|replay|Sets the initial player mode to the specified mode.|
+|defaultTool|move|Sets the initial player tool to activate.|
 |arrowKeysNavigation|true|Enable or disable arrow keys navigation.|
 |scrollWheelNavigation|true|Enable or disable scroll wheel navigation.|
 |lockScroll|true|Disable window scrolling when scrolling player.|
@@ -41,30 +41,8 @@ The following settings are available:
 |solveAutoPlayDelay|500|Delay in ms between solve mode auto-play moves.|
 |elementEvents|[]|Additional event listeners to apply on the player HTML element.|
 
-#### Using attributes
-Using specific attributes, you can control some of the settings of the player:
-
-````html
-<player mode="edit" tool="markup" last-move-marker="circle">
-	<board coordinates="true"></board>
-</player>
-````
-
-The following attributes can be set.
-
-|Attribute|Value|Description|
-|---------|-----|-----------|
-|mode|_replay, edit, solve_|Sets the initial player mode to the specified mode.|
-|tool|_none, move, score, setup, markup_|Sets the initial player tool to activate.|
-|variation-markup|_true, false, 1, 0_|Show or hide variation markup on the board.|
-|solution-paths|_true, false, 1, 0_|Show or hide solution paths on the board when in solve mode.|
-|arrow-keys-navigation|_true, false, 1, 0_|Enable or disable arrow keys navigation.|
-|scroll-wheel-navigation|_true, false, 1, 0_|Enable or disable scroll wheel navigation.|
-|mark-last-move|_true, false, 1, 0_|Choose whether to mark the last move on the board.|
-|last-move-marker|_triangle, circle, square, mark, select, last, happy, sad_|The markup type to use for marking the last move. Can be any valid markup type, but the values specified above are supported by default.|
-
 #### Using the PlayerProvider
-Using the PlayerProvider, the player can be configured as follows:
+Using the PlayerProvider, any of the available player settings can be configured as follows:
 
 ````javascript
 angular.module('MyApp').config(function(
@@ -78,6 +56,30 @@ angular.module('MyApp').config(function(
     });
 });
 ````
+
+#### Using attributes
+Using attributes, some of the player settings can be configured as follows:
+
+````html
+<player mode="edit" tool="markup" last-move-marker="circle" variation-markup="true">
+	<board coordinates="true"></board>
+</player>
+````
+
+Boolean value settings can be specified in the attributes as strings ("true" / "false") or numbers ("1" / "0").
+
+The following settings can currently be set using attributes:
+
+|Setting|Attribute|
+|-------|---------|
+|defaultMode|mode|
+|defaultTool|tool|
+|arrowKeysNavigation|arrow-keys-navigation|
+|scrollWheelNavigation|scroll-wheel-navigation|
+|markLastMove|mark-last-move|
+|lastMoveMarker|last-move-marker|
+|variationMarkup|variation-markup|
+|solutionPaths|solution-paths|
 
 ## Events
 The player emits a variety of events, both events that are triggered by the player and events that are triggered by a user interacting with the player element. By default, the following event listeners are applied to the player HTML element:
