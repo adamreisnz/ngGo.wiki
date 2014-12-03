@@ -76,7 +76,7 @@ The following settings can currently be set using attributes:
 The board theme is fully customizable using either the BoardThemeProvider (globally) or the board theme instance (per individual board). 
 
 #### Available theme properties
-The following theme properties are available and can be modified.
+The following theme properties are available and can be modified. Note that all property values can be specified as a fixed value, or using a function which is evaluated in real-time when drawing. This way, the properties may depend on other properties or for example the grid or board dimensions.
 
 ###### General
 |Property|Description|
@@ -138,8 +138,6 @@ The following theme properties are available and can be modified.
 |coordinatesMargin|Board margin to use when showing coordinates.|
 |coordinatesColor|Color for coordinates.|
 |coordinatesSize|Size for coordinates.|
-
-All properties can be specified as a fixed value, or using a function which is evaluated in real-time when drawing, so that the properties may depend on other properties or the grid cell size for example.
 
 #### Using the BoardThemeProvider
 Using the BoardThemeProvider, any of the available board theme aspects can be configured as follows:
