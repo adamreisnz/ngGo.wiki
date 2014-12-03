@@ -1,5 +1,5 @@
-|[[◄ Player|Player]]|[[Board theme ►|Board theme]]|
+|[[◄ Quickstart|Quickstart]]|[[Player ►|Player]]|
 |---|---:|
 
-|[[◄ Player|Player]]|[[Board theme ►|Board theme]]|
+|[[◄ Quickstart|Quickstart]]|[[Player ►|Player]]|
 |---|---:|
