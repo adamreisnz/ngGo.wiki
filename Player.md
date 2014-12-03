@@ -66,7 +66,7 @@ Using attributes, some of the player settings can be configured as follows:
 </player>
 ````
 
-Boolean value settings can be specified in the attributes as strings ("true" / "false") or numbers ("1" / "0").
+Since attributes can't contain booleans, all boolean value settings can be specified in the attributes as truthy or falsey strings ("true" / "false") or numbers (1 / 0).
 
 The following settings can currently be set using attributes:
 
