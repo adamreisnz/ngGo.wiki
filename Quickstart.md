@@ -67,7 +67,10 @@ However, using specific attributes, you can override some of the global configur
 In your controller, include the Player as a dependency and load it up with some game data:
 
 ````javascript
-angular.module('MyApp').controller('MyController', function($http, Player) {
+angular.module('MyApp')
+    .controller('MyController', function($http, Player) {
+
+    //Get game record data from a remote source
     $http.get('/path/to/sgf/or/jgf').success(function(data) {
         Player.load(data);
     });
