@@ -19,7 +19,8 @@ The player directive will take care of the rest and link the player to the encap
 To interact with the player in your application controllers, simply load the Player class as a dependency:
 
 ````javascript
-angular.module('MyApp').controller('MyController', function($http, Player) {
+angular.module('MyApp')
+    .controller('MyController', function($http, Player) {
 
     //Get game record data from a remote source
     $http.get('/path/to/sgf/or/jgf').success(function(data) {
