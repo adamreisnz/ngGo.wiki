@@ -47,15 +47,21 @@ angular.module('MyApp').config(function(
 ````
 
 ## HTML
-In your application HTML, create the required HTML structure for the Player and Board:
+In your application HTML, create the required HTML structure for the Player and Board. The minimum required HTML is the following:
+
+````html
+<player>
+    <board></board>
+</player>
+````
+
+However, using specific attributes, you can override some of the global configuration settings of the player and board, for example:
 
 ````html
 <player mode="edit" tool="markup" last-move-marker="circle">
 	<board coordinates="true"></board>
 </player>
 ````
-
-Using specific attributes, you can override some of the global configuration settings per Player/Board instance, for example the starting mode/tool, last move marker, etc.
 
 ## Controller
 In your controller, include the Player as a dependency and load it up with some game data:
