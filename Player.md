@@ -28,37 +28,16 @@ Using specific attributes, you can control some of the settings of the player:
 
 The following attributes can be set.
 
-###### mode
-_string_, replay | edit | solve
-Sets the initial player mode to the specified mode.
-
-###### tool
-_string_, none | move | score | setup | markup
-Sets the initial player tool to activate.
-
-###### variation-markup
-_bool_, true | false | 1 | 0
-Show or hide variation markup on the board.
-
-###### solution-paths
-_bool_, true | false | 1 | 0
-Show or hide solution paths on the board when in solve mode.
-
-###### arrow-keys-navigation
-_bool_, true | false | 1 | 0
-Enable or disable arrow keys navigation.
-
-###### scroll-wheel-navigation
-_bool_, true | false | 1 | 0
-Enable or disable scroll wheel navigation.
-
-###### mark-last-move
-_bool_, true | false | 1 | 0
-Choose whether to mark the last move on the board.
-
-###### last-move-marker
-_string_, triangle | circle | square | mark | select | last | happy | sad
-The markup type to use for marking the last move. Can be any valid markup type, but the values specified above are supported by default.
+|Attribute|Value|Description|
+|---------|-----|-----------|
+|mode|_replay, edit, solve_|Sets the initial player mode to the specified mode.|
+|tool|_none, move, score, setup, markup_|Sets the initial player tool to activate.|
+|variation-markup|_true, false, 1, 0_|Show or hide variation markup on the board.|
+|solution-paths|_true, false, 1, 0_|Show or hide solution paths on the board when in solve mode.|
+|arrow-keys-navigation|_true, false, 1, 0_|Enable or disable arrow keys navigation.|
+|scroll-wheel-navigation|_true, false, 1, 0_|Enable or disable scroll wheel navigation.|
+|mark-last-move|_true, false, 1, 0_|Choose whether to mark the last move on the board.|
+|last-move-marker|_triangle, circle, square, mark, select, last, happy, sad_|The markup type to use for marking the last move. Can be any valid markup type, but the values specified above are supported by default.|
 
 #### Using the PlayerProvider
 Using the PlayerProvider, the player can be configured as follows:
