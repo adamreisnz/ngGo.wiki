@@ -40,7 +40,7 @@ angular.module('MyApp').config(function(
         BoardThemeProvider.setTheme({
             markupVariationColor: 'rgba(86,114,30,0.9)',
             stoneStyle: 'shell',
-            stoneShadow: false
+            stoneShadow: true
         });
     });
 });
