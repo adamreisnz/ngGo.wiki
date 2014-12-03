@@ -20,7 +20,7 @@ To interact with the player in your application controllers, simply load the Pla
 
 ````javascript
 angular.module('MyApp')
-    .controller('MyController', function($http, Player) {
+    .controller('MyController', function($scope, $http, Player) {
 
     //Get game record data from a remote source
     $http.get('/path/to/sgf/or/jgf').success(function(data) {
