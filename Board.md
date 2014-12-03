@@ -30,7 +30,7 @@ Attributes on the HTML element will override any settings provided via the Board
 The following board settings are available:
 
 |Setting|Default|Description|
-|---------|-----|-----------|
+|-------|-------|-----------|
 |defaultSize|0|The default board grid size. Can be specified as a single integer (for square boards) or with explicit width/height, e.g. 9x9. Note that the default size is left at 0 intentionally, to prevent needless re-draws when loading SGF/JGF data.|
 |coordinates|false|Choose whether to display board grid coordinates.|
 |section|{top:0,right:0,bottom:0,left:0}|Section of the board to cut off.|
@@ -73,7 +73,44 @@ The following settings can currently be set using attributes:
 |defaultSize|size|
 
 ## Theme
-The board theme is fully customizable using either the BoardThemeProvider (globally) or the board theme instance (per individual board).
+The board theme is fully customizable using either the BoardThemeProvider (globally) or the board theme instance (per individual board). 
+
+#### Available theme properties
+The following theme properties are available and can be modified.
+
+##### General
+|Property|Description|
+|--------|-----------|
+|font|Font for label markup, coordinates, etc.|
+
+##### Stones
+|Property|Description|
+|--------|-----------|
+|stoneStyle|The draw handler to use for stones. Choose one of the existing (shell, glass, mono) or specify a custom handler service.|
+|stoneShadow|Whether or not to draw stone shadows on the board.|
+|stoneMiniScale|The scale of mini stones (small stones used during scoring).|
+|stoneFadedAlpha|The alpha of faded stones (used to indicate prisoners or as hover mouse pointer).|
+|stoneColorMonoBlack|The color for black mono-colored stones.|
+|stoneColorMonoWhite|The color for white mono-colored stones.|
+|stoneRadius|The stone radius, defaults to half the grid cell size.|
+
+##### Shadows
+|Property|Description|
+|--------|-----------|
+|shadowColor|Shadow color.|
+|shadowTransparentColor|The transparent color for shadow generation.|
+|shadowSize|The shadow size.|
+|shadowBlur|The shadow blur size.|
+
+##### Markup
+|Property|Description|
+|--------|-----------|
+|||
+|||
+|||
+|||
+
+All properties can be specified as a fixed value, or using a function which is evaluated in real-time when drawing, so that the properties may depend on other properties or the grid cell size for example.
 
 #### Using the BoardThemeProvider
 Using the BoardThemeProvider, any of the available board theme aspects can be configured as follows:
@@ -100,6 +137,8 @@ angular.module('MyApp')
     .controller('MyController', function($scope) {
 
     //The board theme instance is attached to the board instance
+    //and is accessible via the Board.theme attribute, or using the
+    //Board.getTheme() method
     $scope.Board.theme.set('stoneStyle', 'mono');
     $scope.Board.theme.reset();
 });
@@ -115,7 +154,7 @@ angular.module('MyApp')
     var myTheme = new BoardTheme({
         stoneStyle: 'mono',
         stoneColorMonoBlack: '#f00',
-	stoneColorMonoWhite: '#0f0'
+        stoneColorMonoWhite: '#0f0'
     });
 
     //Feed it to the board
