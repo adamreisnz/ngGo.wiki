@@ -136,12 +136,60 @@ Player.toggleSolutionPaths();
 Player.toggleSolutionPaths(true);
 ````
 
+## Modes and tools
+To make it easier to specify player modes and tools, you can make use of the pre-defined constants PlayerModes and PlayerTools. They contain all the standard modes and tools available. All you need to do, is include them as a dependency in your controllers:
+
+````Javascript
+angular.module('MyApp')
+    .controller('MyController', function(Player, PlayerModes, PlayerTools) {
+
+    //Set mode and tool
+    Player.switchMode(PlayerModes.EDIT);
+    Player.switchTool(PlayerTools.MARKUP);
+});
+
+````
+
 ## Events
-The player emits a variety of events, both events that are triggered by the player and events that are triggered by a user interacting with the player element. By default, the following event listeners are applied to the player HTML element:
+The player emits a variety of events, both events that are triggered by the player and events that are triggered by a user interacting with the player element.
 
-keydown, click, mousedown, mouseup, mousemove, mouseout, mousewheel
+#### Listening for events
+To register a new event listener, use the "on" method of the player and specify the event, a callback function and optionally restrict the event to a certain player mode. Some examples:
 
-Additional event listeners can be bound to the player element if needed using the configuration parameter _elementEvents_.
+````javascript
+//Listen for clicks on the player which will only fire when
+//the player is in replay mode.
+Player.on("click", function(event, mouseEvent) {
+
+    //Both the player broadcast event and original mouse
+    //event are accessible here
+    console.log("Clicked on grid coordinates:", event.x, event.y);
+}, PlayerModes.REPLAY);
+
+//Listen for path changes
+Player.on("pathChange", function(event, node) {
+
+    //Any comments in this node?
+    if (node.comments) {
+        $scope.comments = node.comments.join("<br />");
+    }
+}
+
+//Listen for solve mode events
+Player.on('solutionFound', function(event, node) {
+    $scope.solution = "Solution found :)";
+});
+Player.on('solutionWrong', function(event, node) {
+    $scope.solution = "Wrong solution :(";
+});
+````
+
+#### HTML element events
+By default, the following event listeners are applied to the player HTML element:
+
+_keydown, click, mousedown, mouseup, mousemove, mouseout, mousewheel_
+
+Additional event listeners can be bound to the player HTML element if needed using the configuration parameter _elementEvents_.
 
 |[[◄ Board|Board]]|
 |---|
