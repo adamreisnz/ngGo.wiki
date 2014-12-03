@@ -1,5 +1,5 @@
-|[[◄ Quickstart|Quickstart]]|[[Board ►|Board]]|
-|---|---:|
+|[[◄ Board|Board]]|
+|---|
 
 The player brings a Go board to life and allows a user to interact with it. It handles user input according to the active player mode, it controls objects being added to and removed from the board, it can load game records and it is used to navigate existing game records.
 
@@ -87,5 +87,6 @@ The player emits a variety of events, both events that are triggered by the play
 keydown, click, mousedown, mouseup, mousemove, mouseout, mousewheel
 
 Additional event listeners can be bound to the player element if needed using the configuration parameter _elementEvents_.
-|[[◄ Quickstart|Quickstart]]|[[Board ►|Board]]|
-|---|---:|
+
+|[[◄ Board|Board]]|
+|---|
