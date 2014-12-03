@@ -1,8 +1,8 @@
-|[[◄ Installation|Installation]]|[[Player ►|Player]]|
+|[[◄ Installation|Installation]]|[[Board ►|Board]]|
 |---|---:|
 
 ## Dependencies
-To get started with the ngGo Player, you have to include the main Player module as well as any required Player Modes in your application dependencies:
+To get started with ngGo, you have to include the player service as well as any required player mode services in your application dependencies:
 
 ````javascript
 angular.module('MyApp', [
@@ -18,25 +18,25 @@ angular.module('MyApp', [
 ````
 
 ## Configuration
-Once the modules are included, you can set any global configuration via the Player, Board and BoardTheme providers. This step is optional, as the modules are all provided with sensible default settings.
+Once the modules are included, you can set any global configuration via the player, board and board theme providers. This step is optional, as the modules are all equipped with sensible default settings.
 
 ````javascript
 angular.module('MyApp').config(function(
     PlayerProvider, BoardProvider, BoardThemeProvider
 ) {
-        //Default player configuration
+        //Player configuration
         PlayerProvider.setConfig({
             arrowKeysNavigation: true,
             scrollWheelNavigation: false
         });
 
-        //Default board configuration
+        //Board configuration
         BoardProvider.setConfig({
             defaultSize: 19,
             coordinates: false
         });
 
-        //Default board theme
+        //Board theme
         BoardThemeProvider.setTheme({
             markupVariationColor: 'rgba(86,114,30,0.9)',
             stoneStyle: 'shell',
@@ -45,6 +45,8 @@ angular.module('MyApp').config(function(
     });
 });
 ````
+
+For more information about available configuration settings, see the [[Board]] and [[Player]] pages.
 
 ## HTML
 In your application HTML, create the required HTML structure for the Player and Board. The minimum required HTML is the following:
@@ -62,6 +64,8 @@ However, using specific attributes, you can override some of the global configur
 	<board coordinates="true"></board>
 </player>
 ````
+
+For more information about available configuration attributes, see the [[Board]] and [[Player]] pages.
 
 ## Controller
 In your controller, include the Player as a dependency and load it up with some game data:
