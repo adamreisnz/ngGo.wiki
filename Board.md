@@ -78,12 +78,13 @@ The board theme is fully customizable using either the BoardThemeProvider (globa
 #### Available theme properties
 The following theme properties are available and can be modified.
 
-##### General
+###### General
 |Property|Description|
 |--------|-----------|
 |font|Font for label markup, coordinates, etc.|
+|canvasTranslate|Canvas translation factor to prevent blurryness. Should not need any changes.|
 
-##### Stones
+###### Stones
 |Property|Description|
 |--------|-----------|
 |stoneStyle|The draw handler to use for stones. Choose one of the existing (shell, glass, mono) or specify a custom handler service.|
@@ -94,7 +95,7 @@ The following theme properties are available and can be modified.
 |stoneColorMonoWhite|The color for white mono-colored stones.|
 |stoneRadius|The stone radius, defaults to half the grid cell size.|
 
-##### Shadows
+###### Shadows
 |Property|Description|
 |--------|-----------|
 |shadowColor|Shadow color.|
@@ -102,13 +103,41 @@ The following theme properties are available and can be modified.
 |shadowSize|The shadow size.|
 |shadowBlur|The shadow blur size.|
 
-##### Markup
+###### Markup
 |Property|Description|
 |--------|-----------|
-|||
-|||
-|||
-|||
+|markupColor|Standard markup color.|
+|markupVariationColor|Markup color to indicate variations.|
+|markupTriangleScale|Scale of triangle markup.|
+|markupSquareScale|Scale of square markup.|
+|markupCircleScale|Scale of circle markup.|
+|markupMarkScale|Scale of mark markup.|
+|markupSmileyScale|Scale of similey markup.|
+|markupLastScale|Scale of smiley markup.|
+|markupLineCap|Line cap to use for drawing lines and paths.|
+|markupLineWidth|Line width to use when drawing markup.|
+
+###### Problem paths
+|Property|Description|
+|--------|-----------|
+|problemSolutionMarkup|Markup type to indicate correct solution paths with.|
+|problemSolutionColor|Color for the correct solution path markup.|
+|problemSolutionScale|Scale for the correct solution path markup.|
+|problemInvalidMarkup|Markup type to indicate invalid solution paths with.|
+|problemInvalidColor|Color for the invalid solution path markup.|
+|problemInvalidScale|Scale for the invalid solution path markup.|
+
+###### Grid, star points & coordinates
+|Property|Description|
+|--------|-----------|
+|gridLineColor|Color for gridlines.|
+|gridLineWidth|Grid lines width.|
+|starPoints|Star point coordinates per board size.|
+|starColor|Star points color.|
+|starRadius|Radius of star points.|
+|coordinatesMargin|Board margin to use when showing coordinates.|
+|coordinatesColor|Color for coordinates.|
+|coordinatesSize|Size for coordinates.|
 
 All properties can be specified as a fixed value, or using a function which is evaluated in real-time when drawing, so that the properties may depend on other properties or the grid cell size for example.
 
