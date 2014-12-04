@@ -87,6 +87,13 @@ angular.module('MyApp')
     PlayerModes.SOLVE;
     PlayerModes.EDIT;
 
+    //Player tools
+    PlayerTools.NONE;
+    PlayerTools.MOVE;
+    PlayerTools.SCORE;
+    PlayerTools.SETUP;
+    PlayerTools.MARKUP;
+
     //Example usage
     Player.switchMode(PlayerModes.EDIT);
     Player.switchTool(PlayerTools.MARKUP);
