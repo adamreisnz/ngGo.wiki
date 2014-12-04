@@ -11,3 +11,4 @@ This wiki contains the documentation for the ngGo library.
 + [[Board configuration]]
 + [[Board theme]]
 + [[Player configuration]]
++ [[Player events]]
