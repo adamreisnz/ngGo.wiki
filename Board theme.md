@@ -1,4 +1,4 @@
-|[[◄ Board|Board]]|[[Player ►|Player]]|
+|[[◄ Board configuration|Board configuration]]|[[Player ►|Player]]|
 |---|---:|
 
 The board theme is fully customizable using either the BoardThemeProvider (globally) or the board theme instance (per individual board). 
@@ -138,5 +138,5 @@ board {
 }
 ````
 
-|[[◄ Board|Board]]|[[Player ►|Player]]|
+|[[◄ Board configuration|Board configuration]]|[[Player ►|Player]]|
 |---|---:|
