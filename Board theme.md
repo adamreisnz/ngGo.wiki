@@ -24,8 +24,7 @@ The following theme properties are available and can be modified. Note that all 
 #### Shadows
 |Property|Description|
 |--------|-----------|
-|color|Base shadow color.|
-|colorTransparent|The transparent color for the shadow gradient.|
+|color|The shadow color.|
 |size|The shadow size.|
 |blur|The shadow blur size.|
 
