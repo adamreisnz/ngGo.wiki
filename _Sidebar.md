@@ -5,3 +5,4 @@
 * [[Board configuration]]
 * [[Board theme]]
 * [[Player configuration]]
+* [[Player events]]
