@@ -1,4 +1,4 @@
-|[[◄ Theme|Theme]]|
+|[[◄ Board theme|Board theme]]|
 |---|
 
 The player class brings a Go board to life and allows a user to interact with it. It handles user input according to the active player mode, it controls objects being added to and removed from the board, it can load game records and it is used to navigate existing game records.
@@ -211,5 +211,5 @@ Player.on('keyup', function(event, keyboardEvent) {
 });
 ````
 
-|[[◄ Theme|Theme]]|
+|[[◄ Board theme|Board theme]]|
 |---|
