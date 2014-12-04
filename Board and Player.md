@@ -16,7 +16,7 @@ To use the board, you need to create some HTML for the board directive to trigge
 <board></board>
 ````
 
-The board directive will take care of the rest and create a new Board instance in your scope linked to this HTML element. To interact with the board in your application controllers, simply refer to this scope variable:
+The board directive will take care of the rest and create a new Board instance in your scope linked to this HTML element. To interact with the board in your application controllers, simply refer to the scope variable _Board_:
 
 ````javascript
 angular.module('MyApp')
@@ -38,7 +38,7 @@ To wrap the player around a board, you need to create some HTML for the player d
 
 The player directive will take care of the rest and link the player to the encapsulated board.
 
-To interact with the player in your application controllers, simply load the Player class as a dependency:
+To interact with the player in your application controllers, simply load the Player class as a dependency. To interact with the board the player is wrapped around, you can use _Player.board_:
 
 ````javascript
 angular.module('MyApp')
@@ -52,6 +52,9 @@ angular.module('MyApp')
 
             //Start auto playing the moves
             Player.play();
+
+            //Interact with the board
+            Player.board.toggleCoordinates();
         }
     });
 });
