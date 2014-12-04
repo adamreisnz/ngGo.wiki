@@ -67,7 +67,7 @@ The following settings can currently be set using attributes:
 |variationMarkup|variation-markup|
 |solutionPaths|solution-paths|
 
-#### Using the player API
+## Using the player API
 Some configuration settings can be controlled in real-time using the player API:
 
 ````javascript
@@ -99,20 +99,6 @@ Player.toggleVariationMarkup(false);
 //Toggle or explicitly set solution path displaying
 Player.toggleSolutionPaths();
 Player.toggleSolutionPaths(true);
-````
-
-## Modes and tools
-To make it easier to specify player modes and tools, you can make use of the pre-defined constants PlayerModes and PlayerTools. They contain all the standard modes and tools available. All you need to do, is include them as a dependency in your controllers:
-
-````Javascript
-angular.module('MyApp')
-    .controller('MyController', function(Player, PlayerModes, PlayerTools) {
-
-    //Set mode and tool
-    Player.switchMode(PlayerModes.EDIT);
-    Player.switchTool(PlayerTools.MARKUP);
-});
-
 ````
 
 |[[◄ Board theme|Board theme]]|[[Player events ►|Player events]]|
