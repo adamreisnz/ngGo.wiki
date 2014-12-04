@@ -185,11 +185,27 @@ Player.on('solutionWrong', function(event, node) {
 ````
 
 #### HTML element events
-By default, the following event listeners are applied to the player HTML element:
+The player can also handle HTML element events, like mouse or keyboard events. By default, the following event listeners are registered on the player HTML element: _click, mousedown, mouseup, mousemove, mouseout, mousewheel_. In addition, a global _keydown_ event listener is registered on the document itself.
 
-_keydown, click, mousedown, mouseup, mousemove, mouseout, mousewheel_
+Additional element event listeners can be registered if needed using the player method _registerElementEventListener_. Once an element event listener is registered, it will trigger a player event broadcast using the same event name. 
 
-Additional event listeners can be bound to the player HTML element if needed using the configuration parameter _elementEvents_.
+This approach, rather than binding event listeners to the player element manually, allows the player to inject a broadcast event object with useful additional information, like the grid coordinates involved in a mouse click. It also prevents you from needing to find the player element manually.
+
+Some examples of registering additional element events:
+
+````javascript
+//Register double click event listener on the player element
+Player.registerElementEventListener('dblclick');
+Player.on('dblclick', function(event, mouseEvent) {
+    console.log('Double clicked on:', event.x, event.y);
+});
+
+//Register keyup event listener on the document
+Player.registerElementEventListener('keyup', $document);
+Player.on('keyup', function(event, keyboardEvent) {
+    console.log('Keyup event detected, keycode:', keyboardEvent.keyCode);
+});
+````
 
 |[[◄ Board|Board]]|
 |---|
