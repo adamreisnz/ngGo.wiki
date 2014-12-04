@@ -154,7 +154,7 @@ The following theme properties are available and can be modified. Note that all 
 |problemInvalidColor|Color for the invalid solution path markup.|
 |problemInvalidScale|Scale for the invalid solution path markup.|
 
-###### Grid, star points & coordinates
+###### Grid & star points
 |Property|Description|
 |--------|-----------|
 |gridLineColor|Color for gridlines.|
@@ -162,6 +162,10 @@ The following theme properties are available and can be modified. Note that all 
 |starPoints|Star point coordinates per board size.|
 |starColor|Star points color.|
 |starRadius|Radius of star points.|
+
+###### Coordinates
+|Property|Description|
+|--------|-----------|
 |coordinatesStyle|Coordinates style, for example _western_ or _japanese_.|
 |coordinatesMargin|Board margin to use when showing coordinates.|
 |coordinatesColor|Color for coordinates.|
