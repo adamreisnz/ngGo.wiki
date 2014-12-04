@@ -2,5 +2,5 @@
 * [[Installation]]
 * [[Quickstart]]
 * [[Board]]
-* [[Theme]]
+* [[Board theme]]
 * [[Player]]
