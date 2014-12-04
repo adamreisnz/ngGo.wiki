@@ -1,4 +1,4 @@
-|[[◄ Quickstart|Quickstart]]|[[Theme ►|Theme]]|
+|[[◄ Quickstart|Quickstart]]|[[Board theme ►|Board theme]]|
 |---|---:|
 
 The board class is used to represent a Go board. It contains various board layers (e.g. grid, stones, markup) and is used for placing and removing objects on these layers as well as drawing or re-drawing them. The class also determines the correct size of the board and grid cells.
@@ -98,5 +98,5 @@ Board.toggleCoordinates(true);
 Board.toggleCoordinates(false);
 ````
 
-|[[◄ Quickstart|Quickstart]]|[[Theme ►|Theme]]|
+|[[◄ Quickstart|Quickstart]]|[[Board theme ►|Board theme]]|
 |---|---:|
