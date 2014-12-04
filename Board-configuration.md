@@ -1,4 +1,4 @@
-|[[◄ Board|Board]]|[[Board theme ►|Board theme]]|
+|[[◄ Board and Player|Board and Player]]|[[Board theme ►|Board theme]]|
 |---|---:|
 
 The board can be configured in three ways: via the BoardProvider during the application configuration phase, via attributes on the HTML element or in real-time via the board API. 
@@ -77,5 +77,5 @@ Board.toggleCoordinates(true);
 Board.toggleCoordinates(false);
 ````
 
-|[[◄ Board|Board]]|[[Board theme ►|Board theme]]|
+|[[◄ Board and Player|Board and Player]]|[[Board theme ►|Board theme]]|
 |---|---:|
