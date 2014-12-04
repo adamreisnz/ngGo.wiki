@@ -1,3 +1,6 @@
+|[[◄ Board|Board]]|[[Player ►|Player]]|
+|---|---:|
+
 ## Theme
 The board theme is fully customizable using either the BoardThemeProvider (globally) or the board theme instance (per individual board). 
 
@@ -135,3 +138,6 @@ board {
     background: url('assets/images/board.jpg');
 }
 ````
+
+|[[◄ Board|Board]]|[[Player ►|Player]]|
+|---|---:|
