@@ -1,4 +1,4 @@
-|[[◄ Installation|Installation]]|[[Board ►|Board]]|
+|[[◄ Installation|Installation]]|[[Board and Player ►|Board and Player]]|
 |---|---:|
 
 ## Dependencies
@@ -83,5 +83,5 @@ angular.module('MyApp')
 
 The Player will accept and auto-detect any supported game record format, e.g. SGF, JGF or a pre-created GameRecord instance. SGF or JGF data is parsed and converted into a GameRecord instance.
 
-|[[◄ Installation|Installation]]|[[Board ►|Board]]|
+|[[◄ Installation|Installation]]|[[Board and Player ►|Board and Player]]|
 |---|---:|
