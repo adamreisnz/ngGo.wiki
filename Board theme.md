@@ -103,15 +103,20 @@ Each board instance is automatically assigned a board theme instance which can b
 
 ````javascript
 angular.module('MyApp')
-    .controller('MyController', function($scope) {
+    .controller('MyController', function($scope, StoneColor) {
 
     //The board theme instance is attached to the board instance
-    //and is accessible via the Board.theme attribute, or using the
-    //Board.getTheme() method. Properties in the theme object can be
-    //set using the dot notation.
+    //and is accessible via the Board.theme attribute
     $scope.Board.theme.reset();
+
+    //Properties in the theme can be set using the dot notation
     $scope.Board.theme.set('stone.style', 'mono');
     $scope.Board.theme.set('coordinates.vertical.style', 'kanji');
+
+    //To get values, also use the dot notation. You can supply arguments
+    //for the theme generator functions if needed.
+    var markupColorW = $scope.Board.theme.get('markup.color', StoneColor.W),
+        markupColorB = $scope.Board.theme.get('markup.color', StoneColor.B);
 });
 ````
 
