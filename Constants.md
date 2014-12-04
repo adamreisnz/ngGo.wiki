@@ -4,7 +4,24 @@
 ngGo comes with some predefined constant services to simplify interaction with the library. To use these constants, simply include them as a dependency in your controllers or services.
 
 ## ngGo
-This is the main ngGo constant which contains the library name, version, and pre-defined error constants.
+This is the main ngGo constant which contains the library name, version, and pre-defined error constants:
+
+````Javascript
+angular.module('MyApp')
+    .controller('MyController', function(ngGo) {
+
+    //General information
+    ngGo.name;
+    ngGo.version;
+
+    //Error codes
+    ngGo.error.MOVE_OUT_OF_BOUNDS;
+    ngGo.error.MOVE_ALREADY_HAS_STONE;
+    ngGo.error.MOVE_IS_SUICIDE;
+    ngGo.error.MOVE_IS_REPEATING;
+});
+
+````
 
 ## StoneColor
 This constant contains the stone color codes as they are used in ngGo. The constant contains full color names as well as one-letter shortcuts:
