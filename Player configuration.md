@@ -1,46 +1,11 @@
 |[[◄ Board theme|Board theme]]|
 |---|
 
-The player class brings a Go board to life and allows a user to interact with it. It handles user input according to the active player mode, it controls objects being added to and removed from the board, it can load game records and it is used to navigate existing game records.
-
-Unless you want to display a static board position, this is the class you'd use by default.
-
-## Usage
-To use the player, you need to create some HTML for the player directive to trigger. In your template, create the desired HTML structure for the board, and then encase it with the player tag:
-
-````html
-<player>
-    <board coordinates="true"></board>
-</player>
-````
-
-The player directive will take care of the rest and link the player to the encapsulated board.
-
-To interact with the player in your application controllers, simply load the Player class as a dependency:
-
-````javascript
-angular.module('MyApp')
-    .controller('MyController', function($scope, $http, Player) {
-
-    //Get game record data from a remote source
-    $http.get('/path/to/sgf/or/jgf').success(function(data) {
-
-        //Load data into the player. It auto detects the format.
-        if (Player.load(data)) {
-
-            //Start auto playing the moves
-            Player.play();
-        }
-    });
-});
-````
-
-## Configuration
 The player can be configured in three ways: via the PlayerProvider during the application configuration phase, via attributes on the HTML element or in real-time via the player API. 
 
 Attributes on the HTML element will override any settings provided via the PlayerProvider, while settings passed to the PlayerProvider will override any default player settings. Not all settings can be configured via attributes.
 
-#### Available settings
+## Settings
 The following player settings are available:
 
 |Setting|Default|Description|
@@ -62,7 +27,7 @@ The following player settings are available:
 |solveAutoPlayDelay|500|Delay in ms between solve mode auto-play moves.|
 |elementEvents|[]|Additional event listeners to apply on the player HTML element.|
 
-#### Using the PlayerProvider
+## Using the PlayerProvider
 Using the PlayerProvider, any of the available player settings can be configured as follows:
 
 ````javascript
@@ -78,7 +43,7 @@ angular.module('MyApp').config(function(
 });
 ````
 
-#### Using attributes
+## Using attributes
 Using attributes, some of the player settings can be configured as follows:
 
 ````html
