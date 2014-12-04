@@ -168,6 +168,8 @@ The following theme properties are available and can be modified. Note that all 
 |--------|-----------|
 |coordinatesVertical|Coordinates to use for the vertical axis (e.g. numbers, kanji, letters) or a custom generator function.|
 |coordinatesHorizontal|Coordinates to use for the horizontal axis (e.g. numbers, kanji, letters) or a custom generator function.|
+|coordinatesVerticalInverse|Whether to inverse the vertical coordinates|
+|coordinatesHorizontalInverse|Whether to inverse the horizontal coordinates|
 |coordinatesMargin|Board margin to use when showing coordinates.|
 |coordinatesColor|Color for coordinates.|
 |coordinatesSize|Size for coordinates.|
