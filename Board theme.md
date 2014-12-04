@@ -6,75 +6,65 @@ The board theme is fully customizable using either the BoardThemeProvider (globa
 ## Theme properties
 The following theme properties are available and can be modified. Note that all property values can be specified as a fixed value, or using a function which is evaluated in real-time when drawing. This way, the properties may depend on other properties or for example the grid or board dimensions.
 
-###### General
+#### Board
 |Property|Description|
 |--------|-----------|
-|font|Font for label markup, coordinates, etc.|
 |margin|Board margin size as a factor of the available draw width/height.|
-|canvasTranslate|Canvas translation factor to prevent blurryness. Should not need any changes.|
 
-###### Stones
+#### Stones
 |Property|Description|
 |--------|-----------|
-|stoneStyle|The draw handler to use for stones. Choose one of the existing (shell, glass, mono) or specify a custom handler service.|
-|stoneShadow|Whether or not to draw stone shadows on the board.|
-|stoneMiniScale|The scale of mini stones (small stones used during scoring).|
-|stoneFadedAlpha|The alpha of faded stones (used to indicate prisoners or as hover mouse pointer).|
-|stoneColorMonoBlack|The color for black mono-colored stones.|
-|stoneColorMonoWhite|The color for white mono-colored stones.|
-|stoneRadius|The stone radius, defaults to half the grid cell size.|
+|style|The draw handler to use for stones. Choose one of the existing (shell, glass, mono) or specify a custom handler service.|
+|shadow|Whether or not to draw stone shadows on the board.|
+|radius|The stone radius, defaults to half the grid cell size.|
+|mono|Sub configuration for mono colored stones|
+|mini|Sub configuration for the small stones used during scoring.|
+|faded|Sub configuration for the stones used to indicate prisoners or as a hover mouse pointer.|
 
-###### Shadows
+#### Shadows
 |Property|Description|
 |--------|-----------|
-|shadowColor|Shadow color.|
-|shadowTransparentColor|The transparent color for shadow generation.|
-|shadowSize|The shadow size.|
-|shadowBlur|The shadow blur size.|
+|color|Base shadow color.|
+|colorTransparent|The transparent color for the shadow gradient.|
+|size|The shadow size.|
+|blur|The shadow blur size.|
 
-###### Markup
+#### Markup
 |Property|Description|
 |--------|-----------|
-|markupColor|Standard markup color.|
-|markupVariationColor|Markup color to indicate variations.|
-|markupTriangleScale|Scale of triangle markup.|
-|markupSquareScale|Scale of square markup.|
-|markupCircleScale|Scale of circle markup.|
-|markupMarkScale|Scale of mark markup.|
-|markupSmileyScale|Scale of similey markup.|
-|markupLastScale|Scale of smiley markup.|
-|markupLineCap|Line cap to use for drawing lines and paths.|
-|markupLineWidth|Line width to use when drawing markup.|
+|color|Standard markup color.|
+|lineWidth|Line width to use when drawing markup.|
+|triangle|Sub configuration for the triangle markup type.|
+|square|Sub configuration for the square markup type.|
+|circle|Sub configuration for the circle markup type.|
+|mark|Sub configuration for the mark markup type.|
+|last|Sub configuration for the last move markup type.|
+|smiley|Sub configuration for smiley markup types.|
+|label|Sub configuration for the label markup type.|
+|variation|Sub configuration for variation indicators.|
+|solution|Sub configuration for solution path indicators.|
 
-###### Problem paths
+#### Grid & star points
 |Property|Description|
 |--------|-----------|
-|problemSolutionMarkup|Markup type to indicate correct solution paths with.|
-|problemSolutionColor|Color for the correct solution path markup.|
-|problemSolutionScale|Scale for the correct solution path markup.|
-|problemInvalidMarkup|Markup type to indicate invalid solution paths with.|
-|problemInvalidColor|Color for the invalid solution path markup.|
-|problemInvalidScale|Scale for the invalid solution path markup.|
+|lineColor|Grid lines color.|
+|lineWidth|Grid lines width.|
+|star|Star points subconfiguration.|
+|star.points|The star point locations for a given board size.|
+|star.color|Star points color.|
+|star.radius|Star points radius.|
 
-###### Grid & star points
+#### Coordinates
 |Property|Description|
 |--------|-----------|
-|gridLineColor|Color for gridlines.|
-|gridLineWidth|Grid lines width.|
-|starPoints|Star point coordinates per board size.|
-|starColor|Star points color.|
-|starRadius|Radius of star points.|
-
-###### Coordinates
-|Property|Description|
-|--------|-----------|
-|coordinatesVertical|Coordinates to use for the vertical axis (e.g. numbers, kanji, letters) or a custom generator function.|
-|coordinatesHorizontal|Coordinates to use for the horizontal axis (e.g. numbers, kanji, letters) or a custom generator function.|
-|coordinatesVerticalInverse|Whether to inverse the vertical coordinates|
-|coordinatesHorizontalInverse|Whether to inverse the horizontal coordinates|
-|coordinatesMargin|Board margin to use when showing coordinates.|
-|coordinatesColor|Color for coordinates.|
-|coordinatesSize|Size for coordinates.|
+|color|Coordinates color.|
+|margin|Board margin to use when showing coordinates.|
+|vertical|Sub configuration for the vertical coordinates axis.|
+|horizontal|Sub configuration for the horizontal coordinates axis.|
+|_axis_.font|Font to use for the coordinate axis.|
+|_axis_.style|Style for the coordinate axis (e.g. numbers, kanji, letters) or a custom generator function).|
+|_axis_.inverse|Inverse the coordinates along this axis.|
+|_axis_.size|Size determination function for this axis.|
 
 ## Using the BoardThemeProvider
 Using the BoardThemeProvider, any of the available board theme aspects can be configured as follows:
