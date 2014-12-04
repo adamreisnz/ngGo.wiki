@@ -108,6 +108,7 @@ The following theme properties are available and can be modified. Note that all 
 |Property|Description|
 |--------|-----------|
 |font|Font for label markup, coordinates, etc.|
+|margin|Board margin size as a factor of the available draw width/height.|
 |canvasTranslate|Canvas translation factor to prevent blurryness. Should not need any changes.|
 
 ###### Stones
