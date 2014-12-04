@@ -26,7 +26,12 @@ Player.on('solutionWrong', function(event, node) {
 ````
 
 ## HTML element events
-The player can also handle HTML element events, like mouse or keyboard events. By default, the following events are registered on the player HTML element: _click, mousedown, mouseup, mousemove, mouseout, mousewheel_. In addition, a global _keydown_ event is registered on the document itself. You can listen for these events as you would for regular player events:
+The player can also handle HTML element events, like mouse or keyboard events. By default, the following events are registered on the player HTML element: _click, mousedown, mouseup, mousemove, mouseout, mousewheel_. In addition, a global _keydown_ event is registered on the document itself. 
+
+This approach, rather than binding event listeners to the player element manually, allows the player to inject a broadcast event object with useful additional information, like the grid coordinates involved in a mouse click. It also prevents you from needing to find the player element manually.
+
+#### Listening for element events
+You can listen for these events as you would for regular player events:
 
 ````javascript
 //Listen for clicks on the player
@@ -39,11 +44,8 @@ Player.on("click", function(event, mouseEvent) {
 });
 ````
 
-Additional element events can be registered if needed using the player method _registerElementEvent_. Once an element event is registered, it will trigger a player event broadcast using the same event name, which you can listen to through the player. 
-
-This approach, rather than binding event listeners to the player element manually, allows the player to inject a broadcast event object with useful additional information, like the grid coordinates involved in a mouse click. It also prevents you from needing to find the player element manually.
-
-Some examples of registering additional element events:
+## Registering additional element events
+Additional element events can be registered if needed using the player method _registerElementEvent_. Once an element event is registered, it will trigger a player event broadcast using the same event name, which you can listen for through the player:
 
 ````javascript
 //Register double click event on the player element
