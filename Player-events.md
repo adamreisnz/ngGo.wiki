@@ -1,26 +1,20 @@
+|[[◄ Player configuration|Player configuration]]|[[Player control ►|Player control]]|
+|---|---:|
+
 The player emits a variety of events, both events that are triggered by the player and events that are triggered by a user interacting with the player element.
 
-#### Listening for events
+## Listening for events
 To register a new event listener, use the "on" method of the player and specify the event, a callback function and optionally restrict the event to a certain player mode. Some examples:
 
 ````javascript
-//Listen for clicks on the player which will only fire when
-//the player is in replay mode.
-Player.on("click", function(event, mouseEvent) {
-
-    //Both the player broadcast event and original mouse
-    //event are accessible here
-    console.log("Clicked on grid coordinates:", event.x, event.y);
-}, PlayerModes.REPLAY);
-
-//Listen for path changes
+//Listen for path changes which only fire in replay mode
 Player.on("pathChange", function(event, node) {
 
     //Any comments in this node?
     if (node.comments) {
         $scope.comments = node.comments.join("<br />");
     }
-}
+}, PlayerModes.REPLAY);
 
 //Listen for solve mode events
 Player.on('solutionFound', function(event, node) {
@@ -31,8 +25,19 @@ Player.on('solutionWrong', function(event, node) {
 });
 ````
 
-#### HTML element events
-The player can also handle HTML element events, like mouse or keyboard events. By default, the following events are registered on the player HTML element: _click, mousedown, mouseup, mousemove, mouseout, mousewheel_. In addition, a global _keydown_ event is registered on the document itself.
+## HTML element events
+The player can also handle HTML element events, like mouse or keyboard events. By default, the following events are registered on the player HTML element: _click, mousedown, mouseup, mousemove, mouseout, mousewheel_. In addition, a global _keydown_ event is registered on the document itself. You can listen for these events as you would for regular player events:
+
+````javascript
+//Listen for clicks on the player
+Player.on("click", function(event, mouseEvent) {
+
+    //Both the player broadcast event and original mouse
+    //event are accessible here. The player event contains
+    //additional information, like grid or drag coordinates.
+    console.log("Clicked on grid coordinates:", event.x, event.y);
+});
+````
 
 Additional element events can be registered if needed using the player method _registerElementEvent_. Once an element event is registered, it will trigger a player event broadcast using the same event name, which you can listen to through the player. 
 
@@ -57,3 +62,6 @@ Player.on('keyup', function(event, keyboardEvent) {
     console.log('Keyup event detected, keycode:', keyboardEvent.keyCode);
 });
 ````
+
+|[[◄ Player configuration|Player configuration]]|[[Player control ►|Player control]]|
+|---|---:|
