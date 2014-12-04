@@ -162,6 +162,7 @@ The following theme properties are available and can be modified. Note that all 
 |starPoints|Star point coordinates per board size.|
 |starColor|Star points color.|
 |starRadius|Radius of star points.|
+|coordinatesStyle|Coordinates style, for example _western_ or _japanese_.|
 |coordinatesMargin|Board margin to use when showing coordinates.|
 |coordinatesColor|Color for coordinates.|
 |coordinatesSize|Size for coordinates.|
