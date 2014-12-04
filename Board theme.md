@@ -75,9 +75,24 @@ angular.module('MyApp').config(function(
 ) {
         //Board theme
         BoardThemeProvider.setConfig({
-            markupVariationColor: 'rgba(86,114,30,0.9)',
-            stoneStyle: 'shell',
-            stoneShadow: true
+            markup: {
+                variation: {
+                    color: 'rgba(86,114,30,0.9)',
+                }
+            },
+            stone {
+                style: 'shell',
+            },
+            coordinates: {
+                vertical: {
+                    style: 'kanji',
+                    inverse: false
+                },
+                horizontal: {
+                    style: 'numbers',
+                    inverse: false
+                }
+            }
         });
     });
 });
@@ -92,9 +107,11 @@ angular.module('MyApp')
 
     //The board theme instance is attached to the board instance
     //and is accessible via the Board.theme attribute, or using the
-    //Board.getTheme() method
-    $scope.Board.theme.set('stoneStyle', 'mono');
+    //Board.getTheme() method. Properties in the theme object can be
+    //set using the dot notation.
     $scope.Board.theme.reset();
+    $scope.Board.theme.set('stone.style', 'mono');
+    $scope.Board.theme.set('coordinates.vertical.style', 'kanji');
 });
 ````
 
@@ -102,22 +119,30 @@ You can also create your own pre-defined board theme instance real-time and feed
 
 ````javascript
 angular.module('MyApp')
-    .controller('MyController', function($scope, BoardTheme) {
+    .controller('MyController', function($scope, BoardTheme, StoneColor) {
 
     //Create our own board theme
-    var myTheme = new BoardTheme({
-        stoneStyle: 'mono',
-        stoneColorMonoBlack: '#f00',
-        stoneColorMonoWhite: '#0f0'
+    var themeRedGreenStones = new BoardTheme({
+        stone: {
+            style: 'mono',
+            mono: {
+                color: function(stoneColor) {
+                    if (stoneColor == StoneColor.W) {
+                        return '#0f0';
+                    }
+                    return '#f00';
+                }
+            }
+        }
     });
 
     //Feed it to the board
-    $scope.Board.setTheme(myTheme);
+    $scope.Board.setTheme(themeRedGreenStones);
 });
 ````
 
 ## Board background
-To set the background of your board, simply use CSS:
+To set the background of your board, simply use CSS. A sample board background image is included with the library.
 
 ````css
 player {
