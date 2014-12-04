@@ -7,3 +7,4 @@
 * [[Board theme]]
 * [[Player configuration]]
 * [[Player events]]
+* [[Player control]]
