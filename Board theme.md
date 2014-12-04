@@ -1,10 +1,9 @@
 |[[◄ Board|Board]]|[[Player ►|Player]]|
 |---|---:|
 
-## Theme
 The board theme is fully customizable using either the BoardThemeProvider (globally) or the board theme instance (per individual board). 
 
-#### Available theme properties
+## Theme properties
 The following theme properties are available and can be modified. Note that all property values can be specified as a fixed value, or using a function which is evaluated in real-time when drawing. This way, the properties may depend on other properties or for example the grid or board dimensions.
 
 ###### General
@@ -77,7 +76,7 @@ The following theme properties are available and can be modified. Note that all 
 |coordinatesColor|Color for coordinates.|
 |coordinatesSize|Size for coordinates.|
 
-#### Using the BoardThemeProvider
+## Using the BoardThemeProvider
 Using the BoardThemeProvider, any of the available board theme aspects can be configured as follows:
 
 ````javascript
@@ -94,7 +93,7 @@ angular.module('MyApp').config(function(
 });
 ````
 
-#### Using the board theme instance
+## Using the board theme instance
 Each board instance is automatically assigned a board theme instance which can be used to manipulate the board theme for that board in real-time:
 
 ````javascript
@@ -127,7 +126,7 @@ angular.module('MyApp')
 });
 ````
 
-#### Board background
+## Board background
 To set the background of your board, simply use CSS:
 
 ````css
