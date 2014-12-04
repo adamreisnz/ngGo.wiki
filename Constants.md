@@ -56,7 +56,7 @@ This constant contains the markup types in use by ngGo:
 angular.module('MyApp')
     .controller('MyController', function($scope, MarkupTypes) {
 
-    //Available markup types
+    //Markup types
     MarkupTypes.TRIANGLE;
     MarkupTypes.CIRCLE;
     MarkupTypes.SQUARE;
