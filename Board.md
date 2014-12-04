@@ -34,7 +34,6 @@ The following board settings are available:
 |defaultSize|0|The default board grid size. Can be specified as a single integer (for square boards) or with explicit width/height, e.g. 9x9. Note that the default size is left at 0 intentionally, to prevent needless re-draws when loading SGF/JGF data.|
 |coordinates|false|Choose whether to display board grid coordinates.|
 |section|{top:0,right:0,bottom:0,left:0}|Section of the board to cut off.|
-|margin|0.04|Board margin size as a factor of the available draw width/height.|
 
 #### Using the BoardProvider
 Using the BoardProvider, any of the available board settings can be configured as follows:
