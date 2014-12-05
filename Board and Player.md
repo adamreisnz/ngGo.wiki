@@ -1,7 +1,7 @@
 |[[◄ Quickstart|Quickstart]]|[[Constants ►|Constants]]|
 |---|---:|
 
-The two main classes in ngGo are the Board and Player classes.
+The two main classes you interacat with in ngGo are the Board and Player classes.
 
 The board class is used to represent a Go board. It contains various board layers (e.g. grid, stones, markup) and is used for placing and removing objects on these layers as well as drawing or re-drawing them. The class also determines the correct size of the board and grid cells.
 
@@ -18,14 +18,23 @@ To use the board, you need to create some HTML for the board directive to trigge
 <board></board>
 ````
 
-The board directive will take care of the rest and create a new Board instance in your scope linked to this HTML element. To interact with the board in your application controllers, simply refer to the scope variable _Board_:
+The board directive will take care of the rest and create a new Board instance linked to this HTML element in its isolate scope. 
+
+If you need more control over the Board instance and want to instantiate it manually, and then link it to the board element, simply use the attribute "instance" on the board element, and point it to your board instance:
+
+````html
+<board instance="myBoard"></board>
+````
 
 ````javascript
 angular.module('MyApp')
-    .controller('MyController', function($scope) {
+    .controller('MyController', function($scope, Board) {
 
-    //The board instance is available in the scope
-    $scope.Board.add('markup', 5, 5, 'triangle');
+    //Instantiate a new board. Through the "instance" attribute
+    //on the board element, the board directive will link itself
+    //to this board instance and not create one itself.
+    $scope.myBoard = new Board();
+    $scope.myBoard.add('markup', 5, 5, 'triangle');
 });
 ````
 
