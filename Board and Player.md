@@ -71,7 +71,13 @@ This problem can be circumvented in two ways however. You can either use state c
 angular.module('MyApp')
     .controller('MyController', function($scope, Player) {
 
-    //Wait for the board to be ready
+    //It's safe to load game data any time, as the player can
+    //process this immediately and will only draw it on the
+    //board once it's been linked:
+    Player.load(sgfData);
+
+    //But for interaction with the board, you might have to
+    //wait for the board to be ready:
     Player.on('boardReady', function(event, board) {
 
         //Interact with the board
