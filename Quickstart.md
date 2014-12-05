@@ -1,4 +1,4 @@
-|[[◄ Installation|Installation]]|[[Board and Player ►|Board and Player]]|
+|[[◄ Installation|Installation]]|[[Board ►|Board]]|
 |---|---:|
 
 ## Dependencies
@@ -10,10 +10,11 @@ angular.module('MyApp', [
     //Main player module
     'ngGo.Player.Service',
 
-    //Available player modes
+    //Player modes you wish to enable
     'ngGo.Player.Mode.Replay.Service',
-    'ngGo.Player.Mode.Edit.Service',
-    'ngGo.Player.Mode.Solve.Service'
+    'ngGo.Player.Mode.Demo.Service',
+    'ngGo.Player.Mode.Solve.Service',
+    'ngGo.Player.Mode.Edit.Service'
 ]);
 ````
 
@@ -32,21 +33,35 @@ angular.module('MyApp').config(function(
 
         //Board configuration
         BoardProvider.setConfig({
-            defaultSize: 19,
             coordinates: false
         });
 
         //Board theme
         BoardThemeProvider.setTheme({
-            markupVariationColor: 'rgba(86,114,30,0.9)',
-            stoneStyle: 'shell',
-            stoneShadow: true
+            markup: {
+                variation: {
+                    color: 'rgba(86,114,30,0.9)',
+                }
+            },
+            stone {
+                style: 'shell',
+            },
+            coordinates: {
+                vertical: {
+                    style: 'kanji',
+                    inverse: false
+                },
+                horizontal: {
+                    style: 'numbers',
+                    inverse: false
+                }
+            }
         });
     });
 });
 ````
 
-For more information about available configuration settings, see the [[Board]] and [[Player]] pages.
+For more information about available configuration settings, see [[Board configuration]] and [[Player configuration]].
 
 ## HTML
 In your application HTML, create the required HTML structure for the Player and Board. The minimum required HTML is the following:
@@ -65,7 +80,7 @@ However, using specific attributes, you can override some of the global configur
 </player>
 ````
 
-For more information about available configuration attributes, see the [[Board]] and [[Player]] pages.
+For more information about available configuration attributes, see [[Board configuration]] and [[Player configuration]].
 
 ## Controller
 In your controller, include the Player as a dependency and load it up with some game data:
@@ -83,5 +98,5 @@ angular.module('MyApp')
 
 The Player will accept and auto-detect any supported game record format, e.g. SGF, JGF or a pre-created GameRecord instance. SGF or JGF data is parsed and converted into a GameRecord instance.
 
-|[[◄ Installation|Installation]]|[[Board and Player ►|Board and Player]]|
+|[[◄ Installation|Installation]]|[[Board ►|Board]]|
 |---|---:|
