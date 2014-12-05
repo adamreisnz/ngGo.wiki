@@ -16,6 +16,11 @@ The board has an associated directive which automatically links the board HTML e
 
 The board directive will take care of the rest and create a new Board instance linked to this HTML element in its scope under `$scope.Board`.
 
+#### Static vs. dynamic board
+The board directive can create both static or dynamic boards. Static boards only draw grid, stones and markup layers and do draw the shadows, score and hover layers. In addition, static boards only create one canvas and all layers draw their content on that canvas.
+
+Use static boards when for example you need to display multiple boards on one page which don't need to be interacted with.
+
 ## Interaction
 To interact with a Board instance, ...
 
@@ -41,6 +46,41 @@ It is assumed this controller is in the parent scope of the board, e.g. a HTML s
 ````
 
 Since the controller is executed before the board directive, the board directive will find the Board instance in the scope and use it. Be careful if you do this when you have multiple boards within the same scope, as they will all share the same Board instance.
+
+## Multiple boards
+You can create multiple static boards using for example `ng-repeat`. In your template, make sure you link the Board instances using the `Board` scope identifier:
+
+````html
+<div class="board-thumb" ng-repeat="Board in Boards">
+    <board size="5x5" static="true"></board>
+</div>
+````
+
+Then, in your controller, you can instantiate and prepare these instances as needed:
+
+````javascript
+angular.module('MyApp')
+    .controller('MyController', function($scope, Board, StoneColor) {
+
+    //Prepare board container
+    $scope.Boards = [];
+
+    //Create some board instances
+    var board1 = new Board(),
+        board2 = new Board(),
+        board3 = new Board();
+
+    //Set some stones
+    board1.add('stones', 1, 1, StoneColor.B);
+    board2.add('stones', 2, 2, StoneColor.W);
+    board3.add('stones', 3, 3, StoneColor.B);
+
+    //Push to scope
+    $scope.Boards.push(board1);
+    $scope.Boards.push(board2);
+    $scope.Boards.push(board3);
+});
+````
 
 ## Configuration
 For details on how to configure a Board instance, please see [[Board configuration]].
