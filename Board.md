@@ -84,11 +84,8 @@ angular.module('MyApp')
 
 Of course you can also prepare the stone positions from existing game records and feed them to the board instances all at once.
 
-## Configuration
-For details on how to configure a Board instance, please see [[Board configuration]].
-
-## Theme
-For details on how to change the theme of a Board instance, please see [[Board theme]].
+## Configuration & Theme
+For details on how to configure a Board instance, see [[Board configuration]]. For details on how to change the theme of a Board instance, see [[Board theme]].
 
 |[[◄ Quickstart|Quickstart]]|[[Player ►|Player]]|
 |---|---:|
