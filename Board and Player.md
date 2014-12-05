@@ -7,7 +7,9 @@ The board class is used to represent a Go board. It contains various board layer
 
 The player class brings a Go board to life and allows a user to interact with it. It handles user input according to the active player mode, it controls objects being added to and removed from the board, it can load game records and it is used to navigate existing game records.
 
-Both of these classes have associated directives which automatically load the player and instantiate board objects.
+Both of these classes have associated directives which automatically load the player and instantiate board objects. 
+
+Please note that the Player class is a singleton, and you can only have one player active at a time. Board objects are instanced, and you can have as many of them on the page as you'd like.
 
 ## Board
 To use the board, you need to create some HTML for the board directive to trigger. In your template, create the HTML structure for the board:
@@ -50,12 +52,30 @@ angular.module('MyApp')
         //Load data into the player. It auto detects the format.
         if (Player.load(data)) {
 
-            //Start auto playing the moves
-            Player.play();
-
             //Interact with the board
             Player.board.toggleCoordinates();
+
+            //Start auto playing the moves
+            Player.play();
         }
+    });
+});
+````
+
+####Load order
+If you apply controllers directly onto HTML elements which contain the player and board HTML, the board instance may not be ready yet when your application controller fires. This is due to the order Angular loads controllers and directives.
+
+This problem can be circumvented in two ways however. You can either use state controllers (e.g. ui-router) with partial templates, as with those, the directives are loaded before the state controller fires, so your board instance will be ready. Alternatively, you can listen for the "boardReady" event, which the player fires as soon as a board instance has been set:
+
+````javascript
+angular.module('MyApp')
+    .controller('MyController', function($scope, Player) {
+
+    //Wait for the board to be ready
+    Player.on('boardReady', function(event, board) {
+
+        //Interact with the board
+        Player.board.toggleCoordinates();
     });
 });
 ````
