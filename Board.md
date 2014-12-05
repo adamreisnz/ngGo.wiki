@@ -16,6 +16,9 @@ The board has an associated directive which automatically links the board HTML e
 
 The board directive will take care of the rest and create a new Board instance linked to this HTML element in its scope under `$scope.Board`.
 
+## Interaction
+To interact with a Board instance, ...
+
 #### Instantiating manually
 If you need more control over the Board instance and want to instantiate it manually in your controller, just include the Board constructor as a dependency and instantiate a new Board on the scope property `$scope.Board`:
 
