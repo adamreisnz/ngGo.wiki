@@ -67,5 +67,8 @@ angular.module('MyApp')
 
 Note that you shouldn't use this approach in state controllers, as you might miss the `boardReady` event because by the time it's registered on the player, it has already fired.
 
+## Configuration
+For details on how to configure the Player, see [[Player configuration]].
+
 |[[◄ Board|Board]]|[[Constants ►|Constants]]|
 |---|---:|
