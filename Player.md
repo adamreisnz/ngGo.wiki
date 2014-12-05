@@ -19,7 +19,7 @@ The player has an associated directive which links the player HTML element to th
 The player directive will take care of the rest and link the player to the encapsulated board.
 
 ## Interaction
-To interact with the player in your application controllers, simply load the Player class as a dependency. To interact with the board the player is wrapped around, you can use _Player.board_:
+To interact with the player in your application controllers, simply load the Player class as a dependency and interact with it directly. To access the board instance the player is wrapped around, use `Player.board`:
 
 ````javascript
 angular.module('MyApp')
@@ -42,9 +42,11 @@ angular.module('MyApp')
 ````
 
 ####Load order
-If you apply controllers directly onto HTML elements which contain the player and board HTML, the board instance may not be ready yet when your application controller fires. This is due to the order Angular loads controllers and directives.
+Note that if you apply controllers directly onto HTML elements which contain the `player` and `board` tags, the board instance may not be ready yet when your application controller fires. This is because Angular fires the controller function first, before loading any containing directives. This problem can be circumvented in two ways however. 
 
-This problem can be circumvented in two ways however. You can either use state controllers (e.g. ui-router) with partial templates, as with those, the directives are loaded before the state controller fires, so your board instance will be ready. Alternatively, you can listen for the "boardReady" event, which the player fires as soon as a board instance has been set:
+You can either use state controllers (e.g. [[ui-router|https://github.com/angular-ui/ui-router/wiki]]) with partial templates. Using those, the directives are actually loaded before the state controllers are called, so your board instance will be ready by the time Angular executes the controller. 
+
+Alternatively, you can listen for the `boardReady` event in your controller, which the Player class fires as soon as a Board instance has been set:
 
 ````javascript
 angular.module('MyApp')
@@ -62,6 +64,8 @@ angular.module('MyApp')
     });
 });
 ````
+
+Note that you shouldn't use this approach in state controllers, as you might miss the `boardReady` event because by the time it's registered on the player, it has already fired.
 
 |[[◄ Board|Board]]|[[Constants ►|Constants]]|
 |---|---:|
