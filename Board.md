@@ -39,5 +39,11 @@ It is assumed this controller is in the parent scope of the board, e.g. a HTML s
 
 Since the controller is executed before the board directive, the board directive will find the Board instance in the scope and use it. Be careful if you do this when you have multiple boards within the same scope, as they will all share the same Board instance.
 
+## Configuration
+For details on how to configure a Board instance, please see [[Board configuration]].
+
+## Theme
+For details on how to change the theme of a Board instance, please see [[Board theme]].
+
 |[[◄ Quickstart|Quickstart]]|[[Player ►|Player]]|
 |---|---:|
