@@ -1,4 +1,4 @@
-|[[◄ Board and Player|Board and Player]]|[[Board configuration ►|Board configuration]]|
+|[[◄ Player|Player]]|[[Board configuration ►|Board configuration]]|
 |---|---:|
 
 ngGo comes with some predefined constant services to simplify interaction with the library. To use these constants, simply include them as a dependency in your controllers or services.
@@ -101,5 +101,5 @@ angular.module('MyApp')
 
 ````
 
-|[[◄ Board and Player|Board and Player]]|[[Board configuration ►|Board configuration]]|
+|[[◄ Player|Player]]|[[Board configuration ►|Board configuration]]|
 |---|---:|
