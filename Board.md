@@ -33,6 +33,7 @@ angular.module('MyApp')
 
     //Instantiate a new board for the directive
     $scope.Board = new Board();
+    $scope.Board.setSize(9, 9);
     $scope.Board.add('markup', 5, 5, 'triangle');
 });
 ````
@@ -52,7 +53,7 @@ You can create multiple static boards using for example `ng-repeat`. In your tem
 
 ````html
 <div class="board-thumb" ng-repeat="Board in Boards">
-    <board size="5x5" static="true"></board>
+    <board static="true"></board>
 </div>
 ````
 
@@ -71,9 +72,9 @@ angular.module('MyApp')
         board3 = new Board();
 
     //Set some stones
-    board1.add('stones', 1, 1, StoneColor.B);
-    board2.add('stones', 2, 2, StoneColor.W);
-    board3.add('stones', 3, 3, StoneColor.B);
+    board1.setSize(5, 5).add('stones', 1, 1, StoneColor.B);
+    board2.setSize(5, 5).add('stones', 2, 2, StoneColor.W);
+    board3.setSize(5, 5).add('stones', 3, 3, StoneColor.B);
 
     //Push to scope
     $scope.Boards.push(board1);
