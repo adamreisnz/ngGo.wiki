@@ -79,8 +79,6 @@ angular.module('MyApp')
     //But for interaction with the board, you might have to
     //wait for the board to be ready:
     Player.on('boardReady', function(event, board) {
-
-        //Interact with the board
         Player.board.toggleCoordinates();
     });
 });
