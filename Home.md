@@ -7,7 +7,8 @@ This wiki contains the documentation for the ngGo library.
 ## Contents
 + [[Installation]]
 + [[Quickstart]]
-+ [[Board and Player]]
++ [[Board]]
++ [[Player]]
 + [[Constants]]
 + [[Board configuration]]
 + [[Board theme]]
