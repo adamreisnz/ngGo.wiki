@@ -8,7 +8,7 @@ The Board class is used to represent a Go board. It contains various board layer
 Board objects are instanced, so you can have as many of them as you'd like. However, please note that since the Player class is a singleton, you can only control one dynamic board at a time.
 
 ## Directive
-The board has an associated directive which automatically links the board HTML element to a Board instance. To trigger the directive, create the HTML structure for the board in your template:
+The board has an associated directive which automatically links the board HTML element to a Board instance. To trigger the directive, create a HTML structure in your template with the `board` tag:
 
 ````html
 <board></board>
