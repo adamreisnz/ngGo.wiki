@@ -20,13 +20,8 @@ To use the board, you need to create some HTML for the board directive to trigge
 
 The board directive will take care of the rest and create a new Board instance linked to this HTML element in its scope under the property "Board".
 
-If you need more control over the Board instance and want to instantiate it manually in your controller, just include the Board constructor as a dependency and instantiate it on the scope. 
-
-````html
-<div class="some-wrapper" ng-controller="MyController">
-    <board></board>
-</div>
-````
+#### Instantiating manually
+If you need more control over the Board instance and want to instantiate it manually in your controller, just include the Board constructor as a dependency and instantiate a new Board on the scope property "Board":
 
 ````javascript
 angular.module('MyApp')
@@ -36,6 +31,14 @@ angular.module('MyApp')
     $scope.Board = new Board();
     $scope.Board.add('markup', 5, 5, 'triangle');
 });
+````
+
+It is assumed this controller is in the parent scope of the board, e.g. a HTML structure as follows:
+
+````html
+<div class="some-wrapper" ng-controller="MyController">
+    <board></board>
+</div>
 ````
 
 Since the controller is executed before the board directive, the board directive will find the Board instance in the scope and use it. Be careful if you do this when you have multiple boards within the same scope, as they will all share the same Board instance.
