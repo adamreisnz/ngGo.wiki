@@ -18,25 +18,27 @@ To use the board, you need to create some HTML for the board directive to trigge
 <board></board>
 ````
 
-The board directive will take care of the rest and create a new Board instance linked to this HTML element in its isolate scope. 
+The board directive will take care of the rest and create a new Board instance linked to this HTML element in its scope under the property "Board".
 
-If you need more control over the Board instance and want to instantiate it manually, and then link it to the board element, simply use the attribute "instance" on the board element, and point it to your board instance:
+If you need more control over the Board instance and want to instantiate it manually in your controller, just include the Board constructor as a dependency and instantiate it on the scope. 
 
 ````html
-<board instance="myBoard"></board>
+<div class="some-wrapper" ng-controller="MyController">
+    <board></board>
+</div>
 ````
 
 ````javascript
 angular.module('MyApp')
     .controller('MyController', function($scope, Board) {
 
-    //Instantiate a new board. Through the "instance" attribute
-    //on the board element, the board directive will link itself
-    //to this board instance and not create one itself.
-    $scope.myBoard = new Board();
-    $scope.myBoard.add('markup', 5, 5, 'triangle');
+    //Instantiate a new board for the directive
+    $scope.Board = new Board();
+    $scope.Board.add('markup', 5, 5, 'triangle');
 });
 ````
+
+Since the controller is executed before the board directive, the board directive will find the Board instance in the scope and use it. Be careful if you do this when you have multiple boards within the same scope, as they will all share the same Board instance.
 
 ## Player
 To wrap the player around a board, you need to create some HTML for the player directive to trigger. In your template, create the desired HTML structure for the board, and then encase it with the player tag:
