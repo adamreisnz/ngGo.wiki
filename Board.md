@@ -31,9 +31,8 @@ If you need more control over the Board instance and want to instantiate it manu
 angular.module('MyApp')
     .controller('MyController', function($scope, Board) {
 
-    //Instantiate a new board for the directive
-    $scope.Board = new Board();
-    $scope.Board.setSize(9, 9);
+    //Instantiate a new 9x9 board for the directive
+    $scope.Board = new Board(9);
     $scope.Board.add('markup', 5, 5, 'triangle');
 });
 ````
@@ -66,15 +65,15 @@ angular.module('MyApp')
     //Prepare board container
     $scope.Boards = [];
 
-    //Create some board instances
-    var board1 = new Board(),
-        board2 = new Board(),
-        board3 = new Board();
+    //Create some 5x5 board instances
+    var board1 = new Board(5),
+        board2 = new Board(5),
+        board3 = new Board(5);
 
-    //Set some stones
-    board1.setSize(5, 5).add('stones', 1, 1, StoneColor.B);
-    board2.setSize(5, 5).add('stones', 2, 2, StoneColor.W);
-    board3.setSize(5, 5).add('stones', 3, 3, StoneColor.B);
+    //Add some stones
+    board1.add('stones', 1, 1, StoneColor.B);
+    board2.add('stones', 2, 2, StoneColor.W);
+    board3.add('stones', 3, 3, StoneColor.B);
 
     //Push to scope
     $scope.Boards.push(board1);
@@ -82,6 +81,8 @@ angular.module('MyApp')
     $scope.Boards.push(board3);
 });
 ````
+
+Of course you can also prepare the stone positions from existing game records and feed them to the board instances all at once.
 
 ## Configuration
 For details on how to configure a Board instance, please see [[Board configuration]].
