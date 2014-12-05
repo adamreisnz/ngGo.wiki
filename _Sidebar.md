@@ -1,7 +1,8 @@
 **In-depth guide**
 * [[Installation]]
 * [[Quickstart]]
-* [[Board and Player]]
+* [[Board]]
+* [[Player]]
 * [[Constants]]
 * [[Board configuration]]
 * [[Board theme]]
