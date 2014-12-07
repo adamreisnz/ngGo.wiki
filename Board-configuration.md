@@ -47,7 +47,7 @@ The following settings can currently be set using attributes:
 |Setting|Attribute|
 |-------|---------|
 |coordinates|coordinates|
-|width,height|size|
+|width, height|size|
 |cutoff|cutoff|
 |colorMultiplier|color-multiplier|
 
