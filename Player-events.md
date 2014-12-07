@@ -71,8 +71,10 @@ Player.on("settingChange", function(event, setting) {
 //Listen for a score calculation in edit mode and on the given scope
 Player.on("scoreCalculated", function(event, score) {
     $scope.winner = score.winner();
-    $scope.blackPoints = score.black.total();
-    $scope.whitePoints = score.white.total();
+    $scope.blackPoints = score.total(StoneColor.BLACK);
+    $scope.whitePoints = score.total(StoneColor.WHITE);
+    $scope.blackTerritory = score.get(StoneColor.BLACK, 'territory');
+    $scope.whiteTerritory = score.get(StoneColor.WHITE, 'territory');
 }, PlayerModes.EDIT, $scope);
 ````
 
