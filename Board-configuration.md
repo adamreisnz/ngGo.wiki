@@ -1,4 +1,4 @@
-|[[◄ Board and Player|Board and Player]]|[[Board theme ►|Board theme]]|
+|[[◄ Constants|Constants]]|[[Board theme ►|Board theme]]|
 |---|---:|
 
 The board can be configured in three ways: via the BoardProvider during the application configuration phase, via attributes on the HTML element or in real-time via the board API. 
@@ -11,7 +11,10 @@ The following board settings are available:
 |Setting|Default|Description|
 |-------|-------|-----------|
 |coordinates|false|Choose whether to display board grid coordinates.|
-|section|{top:0,right:0,bottom:0,left:0}|Section of the board to cut off.|
+|width|0|Initial board width|
+|height|0|Initial board height|
+|cutoff|[]|Grid cut-off on certain sides, e.g. ["top", "left"]|
+|section|{top:0,right:0,bottom:0,left:0}|Section of the board to display.|
 
 ## Using the BoardProvider
 Using the BoardProvider, any of the available board settings can be configured as follows:
@@ -22,12 +25,8 @@ angular.module('MyApp').config(function(
 ) {
         //Board configuration
         BoardProvider.setConfig({
-            defaultSize: '9x9',
             coordinates: true,
-            section: {
-                top: 5,
-                left: 2
-            }
+            cutoff: ["right", "bottom"]
         });
     });
 });
@@ -47,33 +46,37 @@ The following settings can currently be set using attributes:
 |Setting|Attribute|
 |-------|---------|
 |coordinates|coordinates|
+|width,height|size|
 
 ## Using the board API
 Some of the board configuration options are exposed via the board API:
 
 ````javascript
-//Set the board size
-Board.setSize(w, h);
-
-//Set the board section
-Board.setSection({
-    top: 0,
-    left: 5,
-    bottom: 0,
-    right: 0
-});
-
-//Set or reset the board margin
-Board.setMargin(0.1);
-Board.resetMargin();
-
 //Toggle board coordinates
 Board.toggleCoordinates();
 
 //Explicitly turn board coordinates on or off
 Board.toggleCoordinates(true);
 Board.toggleCoordinates(false);
+
+//Set the board size
+Board.setSize(w, h);
+
+//Set or reset the board margin
+Board.setMargin(0.1);
+Board.resetMargin();
+
+//Set the grid cutoff
+Board.setCutoff(["top", "left"]);
+
+//Set the board section
+Board.setSection({
+    top: 5,
+    left: 5,
+    bottom: 0,
+    right: 0
+});
 ````
 
-|[[◄ Board and Player|Board and Player]]|[[Board theme ►|Board theme]]|
+|[[◄ Constants|Constants]]|[[Board theme ►|Board theme]]|
 |---|---:|
