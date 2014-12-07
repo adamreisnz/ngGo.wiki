@@ -16,6 +16,11 @@ The following board settings are available:
 |cutoff|[]|Grid cut-off on certain sides, e.g. ["top", "left"]|
 |section|{top:0,right:0,bottom:0,left:0}|Section of the board to display.|
 
+#### Section & cutoff
+The _section_ setting limits the display of the board to a particular section, by specifying how many rows or columns are to be hidden from each side.
+
+The _cutoff_ setting does not actually change the size of the board that is being displayed. Instead, it only changes the way grid lines at the specified board sides are displayed, making them appear cut-off, as if the board is larger than what's being displayed.
+
 ## Using the BoardProvider
 Using the BoardProvider, any of the available board settings can be configured as follows:
 
