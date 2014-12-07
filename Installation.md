@@ -20,5 +20,8 @@ The file ngGo.min.js contains the entire ngGo library, and the file ngGo.css con
 #### Source files
 If you prefer to build the source files yourself using your own task runners, you can simply include the ngGo source code files in your own project as you see fit. This will allow you to edit or extend the source code as needed.
 
+## Demo
+The ngGo library comes with several demo's which you can use to get started.
+
 |[[◄ Home|Home]]|[[Quickstart ►|Quickstart]]|
 |---|---:|
