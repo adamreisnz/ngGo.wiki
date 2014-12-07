@@ -50,7 +50,7 @@ Player.on("pathChange", function(event, node) {
 }, PlayerModes.REPLAY);
 
 //Listen for board updates in demo and solve mode
-Player.on("updateBoard", function(event, node) {
+Player.on("boardUpdate", function(event, node) {
     //Do stuff
 }, [PlayerModes.DEMO, PlayerModes.SOLVE]);
 ````
@@ -69,7 +69,7 @@ Player.on("settingChange", function(event, setting) {
 });
 
 //Listen for a board update in demo mode and on the given scope
-Player.on("updateBoard", function(event, node) {
+Player.on("boardUpdate", function(event, node) {
     //Do stuff
 }, PlayerModes.DEMO, $scope);
 ````
