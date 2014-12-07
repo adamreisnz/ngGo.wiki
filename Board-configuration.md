@@ -100,7 +100,7 @@ Board.swapColors(-1);
 ````
 
 ## Using the game record
-Board settings can also be specified in a game record, which, if loaded by the Player, will be passed to the board instance for processing. All of the available board settings can be set in this way.
+Board settings can also be specified in a game record, which, if loaded by the Player, will be passed to the board instance for processing. All of the available board settings can be set in this way, but they use underscore notation instead of camel case:
 
 ````javascript
 //Sample JGF data
@@ -120,7 +120,8 @@ var jgf = {
         "width": 8,
         "height": 6,
         "cutoff": ["right", "bottom"],
-        "coordinates": true
+        "coordinates": true,
+        "color_multiplier": -1
     },
     "tree": []
 };
