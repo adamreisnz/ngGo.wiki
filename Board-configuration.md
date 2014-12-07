@@ -33,7 +33,7 @@ angular.module('MyApp').config(function(
 
 Settings passed through the BoardProvider will become the default board settings for all boards.
 
-## Configuring instances
+## Using instances
 When instancing a new Board object, a configuration object can be passed to the instance to process:
 
 ````javascript
@@ -78,10 +78,11 @@ Board.setSize(w, h);
 
 //Set or reset the board margin
 Board.setMargin(0.1);
-Board.resetMargin();
+Board.setMargin();
 
-//Set the grid cutoff
+//Set or remove the grid cutoff
 Board.setCutoff(["top", "left"]);
+Board.setCutoff();
 
 //Set the board section
 Board.setSection({
@@ -90,6 +91,10 @@ Board.setSection({
     bottom: 0,
     right: 0
 });
+
+//Swap the colors or explicitly specify a multiplier
+Board.swapColors();
+Board.swapColors(-1);
 ````
 
 ## Using the game record
