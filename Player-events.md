@@ -68,10 +68,12 @@ Player.on("settingChange", function(event, setting) {
     }
 });
 
-//Listen for a board update in demo mode and on the given scope
-Player.on("boardUpdate", function(event, node) {
-    //Do stuff
-}, PlayerModes.DEMO, $scope);
+//Listen for a score calculation in edit mode and on the given scope
+Player.on("scoreCalculated", function(event, score) {
+    $scope.winner = score.winner();
+    $scope.blackPoints = score.black.total();
+    $scope.whitePoints = score.white.total();
+}, PlayerModes.EDIT, $scope);
 ````
 
 ## De-registering event listeners
