@@ -1,20 +1,18 @@
 |[[◄ Constants|Constants]]|[[Board theme ►|Board theme]]|
 |---|---:|
 
-The board can be configured in three ways: via the BoardProvider during the application configuration phase, via attributes on the HTML element or in real-time via the board API. 
+The board can be configured in a multitude of ways: via the BoardProvider during the application configuration phase, when instantiating a Board instance, via attributes on the HTML element, in real-time via the board API, or via instructions in the game record file (JGF). Each of these methods are discussed here in detail.
 
-Attributes on the HTML element will override any settings provided via the BoardProvider, while settings passed to the BoardProvider will override any default board settings. Not all settings can be configured via attributes.
-
-## Settings
+## Available settings
 The following board settings are available:
 
 |Setting|Default|Description|
 |-------|-------|-----------|
-|coordinates|false|Whether to display board grid coordinates.|
 |width|0|Initial board width|
 |height|0|Initial board height|
 |section|{top:0,right:0,bottom:0,left:0}|Limits the display of the board to a particular section, by specifying how many rows or columns are to be hidden from each side.|
 |cutoff|[]|Grid cut-off on certain sides, e.g. ["top", "left"]. This setting does not actually change the size of the board that is being displayed. Instead, it only changes the way grid lines at the specified board sides are displayed, making them appear cut-off, as if the board is larger than what's being displayed.|
+|coordinates|false|Whether to display board grid coordinates.|
 |colorMultiplier|1|Used to switch board colors, set to -1 to flip colors.|
 
 ## Using the BoardProvider
@@ -33,6 +31,17 @@ angular.module('MyApp').config(function(
 });
 ````
 
+Settings passed through the BoardProvider will become the default board settings for all boards.
+
+## Configuring instances
+When instancing a new Board object, a configuration object can be passed to the instance to process:
+
+````javascript
+var myBoard = new Board({width: 9, height: 9, coordinates: true});
+````
+
+Settings passed when instancing will override the default board settings.
+
 ## Using attributes
 Using attributes, some of the board settings can be configured as follows:
 
@@ -50,6 +59,8 @@ The following settings can currently be set using attributes:
 |width, height|size|
 |cutoff|cutoff|
 |colorMultiplier|color-multiplier|
+
+Settings set via attributes will override default settings, as well as any settings passed when instancing the board.
 
 ## Using the board API
 Some of the board configuration options are exposed via the board API:
@@ -79,6 +90,36 @@ Board.setSection({
     bottom: 0,
     right: 0
 });
+````
+
+## Using the game record
+Board settings can also be specified in a game record, which, if loaded by the Player, will be passed to the board instance for processing. All of the available board settings can be set in this way.
+
+````javascript
+//Sample JGF data
+var jgf = {
+    "record": {
+        "application": "ngGo v3.0.4",
+        "version": 1,
+        "charset": "UTF-8"
+    },
+    "game": {
+        "type": "go",
+    },
+
+    //These are the board settings which will be processed
+    //by the player when the game data is loaded.
+    "board": {
+        "width": 8,
+        "height": 6,
+        "cutoff": ["right", "bottom"],
+        "coordinates": true
+    },
+    "tree": []
+};
+
+//Load data
+Player.load(jgf);
 ````
 
 |[[◄ Constants|Constants]]|[[Board theme ►|Board theme]]|
