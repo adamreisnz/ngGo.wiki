@@ -4,18 +4,10 @@
 The player emits a variety of events, both events that are triggered by the player and events that are triggered by a user interacting with the player element.
 
 ## Listening for events
-To register a new event listener, use the "on" method of the player and specify the event, a callback function and optionally restrict the event to a certain player mode. Some examples:
+To register a new event listener, use the "on" method of the player and specify the event and a callback function. Optionally, you can also restrict the event to a certain player mode and specify the scope to listen on.
 
+#### Basic usage
 ````javascript
-//Listen for path changes which only fire in replay mode
-Player.on("pathChange", function(event, node) {
-
-    //Any comments in this node?
-    if (node.comments) {
-        $scope.comments = node.comments.join("<br />");
-    }
-}, PlayerModes.REPLAY);
-
 //Listen for solve mode events
 Player.on('solutionFound', function(event, node) {
     $scope.solution = "Solution found :)";
@@ -23,6 +15,42 @@ Player.on('solutionFound', function(event, node) {
 Player.on('solutionWrong', function(event, node) {
     $scope.solution = "Wrong solution :(";
 });
+````
+
+#### Restricting to certain modes
+You can restrict event listeners to only fire when the player is in a certain mode by specifying the mode or an array of modes as the 3rd argument:
+
+````javascript
+//Listen for path changes which only fire in replay mode
+Player.on("pathChange", function(event, node) {
+    if (node.comments) {
+        $scope.comments = node.comments.join("<br />");
+    }
+}, PlayerModes.REPLAY);
+
+//Listen for board updates in demo and solve mode
+Player.on("updateBoard", function(event, node) {
+    //Do stuff
+}, [PlayerModes.DEMO, PlayerModes.SOLVE]);
+````
+
+#### Specifying the scope
+You can specify the scope on which the event listeners should be bound. This is useful when you bind your event listeners in a controller which might be fired multiple times. Binding the event listeners to the scope of the controller ensures that it is automatically un-bound when the scope is destroyed.
+
+You can pass the scope as the 3rd argument, or, if you are also restricting the event listener to a particular mode, the 4th argument:
+
+````javascript
+//Listen for a setting change on the given scope
+Player.on("settingChange", function(event, setting) {
+    if (setting == "lastMoveMarker") {
+        console.log("The last move marker was changed to", Player.lastMoveMarker);
+    }
+});
+
+//Listen for a board update in demo mode and on the given scope
+Player.on("updateBoard", function(event, node) {
+    //Do stuff
+}, PlayerModes.DEMO, $scope);
 ````
 
 ## HTML element events
