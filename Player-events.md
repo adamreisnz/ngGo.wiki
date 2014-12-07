@@ -4,7 +4,7 @@
 The player emits a variety of events, both events that are triggered by the player and events that are triggered by a user interacting with the player element.
 
 ## Listening for events
-To register a new event listener, use the "on" method of the player and specify the event and a callback function. Optionally, you can also restrict the event to a certain player mode and specify the scope to listen on.
+To register a new event listener, use the `on` method of the player and specify the event and a callback function. Optionally, you can also restrict the event to a certain player mode and specify the scope to listen on.
 
 #### Basic usage
 ````javascript
@@ -51,6 +51,22 @@ Player.on("settingChange", function(event, setting) {
 Player.on("updateBoard", function(event, node) {
     //Do stuff
 }, PlayerModes.DEMO, $scope);
+````
+
+## De-registering event listeners
+To de-register an event listener, you can use the de-registration function which is returned by the Player `on` method. Calling this function will de-register the event listener:
+
+````javascript
+//Listen for path changes, but stop listening
+//when a certain named node is reached.
+var offPathChange = Player.on("pathChange", function(event, node) {
+    if (node.name = "someSpecificNode") {
+        offPathChange();
+    }
+    else {
+        //Do something
+    }
+});
 ````
 
 ## HTML element events
