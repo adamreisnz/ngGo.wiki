@@ -10,8 +10,8 @@ The following player settings are available:
 
 |Setting|Default|Description|
 |---------|-----|-----------|
-|defaultMode|replay|Sets the initial player mode to the specified mode.|
-|defaultTool|move|Sets the initial player tool to activate.|
+|mode|replay|Sets the initial player mode to the specified mode.|
+|tool|move|Sets the initial player tool to activate.|
 |arrowKeysNavigation|true|Enable or disable arrow keys navigation.|
 |scrollWheelNavigation|true|Enable or disable scroll wheel navigation.|
 |lockScroll|true|Disable window scrolling when scrolling player.|
