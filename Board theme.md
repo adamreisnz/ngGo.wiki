@@ -9,7 +9,7 @@ The following theme properties are available and can be modified. Note that all 
 #### Board
 |Property|Description|
 |--------|-----------|
-|margin|Board margin size as a factor of the available draw width/height.|
+|margin|Board margin size as a factor of the cell size.|
 
 #### Stones
 |Property|Description|
@@ -57,7 +57,7 @@ The following theme properties are available and can be modified. Note that all 
 |Property|Description|
 |--------|-----------|
 |color|Coordinates color.|
-|margin|Board margin to use when showing coordinates.|
+|margin|Board margin to use when showing coordinates, factor of cell size.|
 |vertical|Sub configuration for the vertical coordinates axis.|
 |horizontal|Sub configuration for the horizontal coordinates axis.|
 |_axis_.font|Font to use for the coordinate axis.|
