@@ -8,21 +8,21 @@ Event listeners are always supplied with the broadcast event as the first parame
 ## Available player events
 The following player events are available to listen to:
 
-|Event|Player mode|Data|Description|
+|Event|Mode|Data|Description|
 |-----|-----------|----|-----------|
-|settingChange|any|<string> Setting name|Fires when a player setting has changed.|
-|modeEnter|any|<string> mode|Fires when entering a certain player mode.|
-|modeExit|any|<string> mode|Fires before exiting the current player mode.|
-|toolSwitch|any|<string> tool|Fires when the player tool has changed.|
-|gameLoaded|any|<object> Game|Fires when a game record has successfully loaded.|
-|boardReady|any|<object> Board|Fires when a board has been set in the player.|
-|boardUpdate|any|<object> GameNode|Fires when the board was updated with new data.|
-|pathChange|any|<object> GameNode|Fires when the game path has changed.|
-|movePassed|any|<object> GameNode|Fires when a pass move is detected in the node.|
-|scoreCalculated|any|<object> score|Fires when the game score has been calculated.|
-|solutionFound|solve|<object> GameNode|Fires when a correct solution is found.|
-|solutionWrong|solve|<object> GameNode|Fires when a wrong solution is found.|
-|solutionOffPath|solve|<object> GameNode|Fires when the user has gone off-path.|
+|settingChange|all|settingName|Fires when a player setting has changed.|
+|modeEnter|all|mode|Fires when entering a certain player mode.|
+|modeExit|all|mode|Fires before exiting the current player mode.|
+|toolSwitch|all|tool|Fires when the player tool has changed.|
+|gameLoaded|all|Game|Fires when a game record has successfully loaded.|
+|boardReady|all|Board|Fires when a board has been set in the player.|
+|boardUpdate|all|GameNode|Fires when the board was updated with new data.|
+|pathChange|all|GameNode|Fires when the game path has changed.|
+|movePassed|all|GameNode|Fires when a pass move is detected in the node.|
+|scoreCalculated|all|GameScore|Fires when the game score has been calculated.|
+|solutionFound|solve|GameNode|Fires when a correct solution is found.|
+|solutionWrong|solve|GameNode|Fires when a wrong solution is found.|
+|solutionOffPath|solve|GameNode|Fires when the user has gone off-path.|
 
 ## Listening for events
 To register a new event listener, use the `on` method of the player and specify the event and a callback function. Optionally, you can also restrict the event to a certain player mode and specify the scope to listen on.
