@@ -6,7 +6,9 @@ The player can be configured in three ways: via the PlayerProvider during the ap
 Attributes on the HTML element will override any settings provided via the PlayerProvider, while settings passed to the PlayerProvider will override any default player settings. Not all settings can be configured via attributes.
 
 ## Settings
-The following player settings are available:
+The following player settings are available.
+
+#### General
 
 |Setting|Default|Description|
 |---------|-----|-----------|
@@ -19,7 +21,17 @@ The following player settings are available:
 |variation_children|true|Show variations of successor nodes.|
 |variation_siblings|false|Show variations to current node.|
 |solution_paths|false|Show or hide solution paths on the board when in solve mode.|
+
+#### Replay mode
+
+|Setting|Default|Description|
+|---------|-----|-----------|
 |replay_auto_play_delay|1000|Delay in ms between replay mode auto-play moves.|
+
+#### Solve mode
+
+|Setting|Default|Description|
+|---------|-----|-----------|
 |solve_auto_play|true|Use auto-play in solve mode for opponent moves.|
 |solve_auto_play_delay|500|Delay in ms between solve mode auto-play moves.|
 
