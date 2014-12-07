@@ -36,7 +36,7 @@ angular.module('MyApp').config(function(
 Using attributes, some of the board settings can be configured as follows:
 
 ````html
-<board coordinates="true" size="9x9"></board>
+<board coordinates="true" size="9x9" cutoff="top,left"></board>
 ````
 
 Since attributes can't contain booleans, all boolean value settings can be specified in the attributes as truthy or falsey strings ("true" / "false") or numbers (1 / 0).
@@ -47,6 +47,7 @@ The following settings can currently be set using attributes:
 |-------|---------|
 |coordinates|coordinates|
 |width,height|size|
+|cutoff|cutoff|
 
 ## Using the board API
 Some of the board configuration options are exposed via the board API:
