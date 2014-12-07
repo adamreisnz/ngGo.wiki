@@ -12,20 +12,16 @@ The following player settings are available:
 |---------|-----|-----------|
 |mode|replay|Sets the initial player mode to the specified mode.|
 |tool|move|Sets the initial player tool to activate.|
-|arrowKeysNavigation|true|Enable or disable arrow keys navigation.|
-|scrollWheelNavigation|true|Enable or disable scroll wheel navigation.|
-|lockScroll|true|Disable window scrolling when scrolling player.|
-|markLastMove|true|Choose whether to mark the last move on the board.|
-|lastMoveMarker|last|The markup type to use for marking the last move.|
-|allowDisplayInstructions|true|Allow display instructions from the game record to overwrite global settings.|
-|variationMarkup|true|Show or hide variation markup on the board.|
-|variationChildren|true|Show variations of successor nodes.|
-|variationSiblings|false|Show variations to current node.|
-|solutionPaths|false|Show or hide solution paths on the board when in solve mode.|
-|autoPlayDelay|1000|Delay in ms between auto-play moves.|
-|solveAutoPlay|true|Use auto-play in solve mode for opponent moves.|
-|solveAutoPlayDelay|500|Delay in ms between solve mode auto-play moves.|
-|elementEvents|[]|Additional event listeners to apply on the player HTML element.|
+|arrow_keys_navigation|true|Enable or disable arrow keys navigation.|
+|scroll_wheel_navigation|true|Enable or disable scroll wheel navigation.|
+|last_move_marker|last|The markup type to use for marking the last move, or empty for none.|
+|variation_markup|true|Show or hide variation markup on the board.|
+|variation_children|true|Show variations of successor nodes.|
+|variation_siblings|false|Show variations to current node.|
+|solution_paths|false|Show or hide solution paths on the board when in solve mode.|
+|auto_play_delay|1000|Delay in ms between auto-play moves.|
+|solve_auto_play|true|Use auto-play in solve mode for opponent moves.|
+|solve_auto_play_delay|500|Delay in ms between solve mode auto-play moves.|
 
 ## Using the PlayerProvider
 Using the PlayerProvider, any of the available player settings can be configured as follows:
@@ -58,14 +54,11 @@ The following settings can currently be set using attributes:
 
 |Setting|Attribute|
 |-------|---------|
-|defaultMode|mode|
-|defaultTool|tool|
-|arrowKeysNavigation|arrow-keys-navigation|
-|scrollWheelNavigation|scroll-wheel-navigation|
-|markLastMove|mark-last-move|
-|lastMoveMarker|last-move-marker|
-|variationMarkup|variation-markup|
-|solutionPaths|solution-paths|
+|mode|mode|
+|tool|tool|
+|last_move_marker|last-move-marker|
+|variation_markup|variation-markup|
+|solution_paths|solution-paths|
 
 ## Using the player API
 Some configuration settings can be controlled in real-time using the player API:
@@ -77,24 +70,17 @@ Player.switchMode('solve');
 //Switch player tool
 Player.switchTool('score');
 
-//Toggle or explicitly set arrow keys navigation
-Player.toggleArrowKeysNavigation();
-Player.toggleArrowKeysNavigation(true);
+//Set arrow keys navigation
+Player.setArrowKeysNavigation(true);
 
-//Toggle or explicitly set scroll wheel navigation
-Player.toggleScrollWheelNavigation();
-Player.toggleScrollWheelNavigation(true);
-
-//Toggle or explicitly set last move marking
-Player.toggleMarkLastMove();
-Player.toggleMarkLastMove(true);
+//Set scroll wheel navigation
+Player.setScrollWheelNavigation(false);
 
 //Set the last move marker
 Player.setLastMoveMarker('triangle');
 
-//Toggle or explicitly set variation marking
-Player.toggleVariationMarkup();
-Player.toggleVariationMarkup(false);
+//Set variation marking
+Player.setVariationMarkup(false, true, false);
 
 //Toggle or explicitly set solution path displaying
 Player.toggleSolutionPaths();
