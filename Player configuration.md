@@ -32,8 +32,8 @@ angular.module('MyApp').config(function(
 ) {
         //Player configuration
         PlayerProvider.setConfig({
-            arrowKeysNavigation: true,
-            scrollWheelNavigation: false
+            solution_paths: true,
+            scroll_wheel_navigation: false
         });
     });
 });
