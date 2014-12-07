@@ -62,6 +62,8 @@ The following settings can currently be set using attributes:
 
 Settings set via attributes will override default settings, as well as any settings passed when instancing the board.
 
+*Note:* the attributes are being watched by the board directive, so when they change, the corresponding board setting will be triggered to update as well.
+
 ## Using the board API
 Some of the board configuration options are exposed via the board API:
 
@@ -126,6 +128,8 @@ var jgf = {
 //Load data
 Player.load(jgf);
 ````
+
+Since these settings are processed in real-time, they will overwrite any default settings, settings passed when instancing the Board, or even HTML attribute settings.
 
 |[[◄ Constants|Constants]]|[[Board theme ►|Board theme]]|
 |---|---:|
