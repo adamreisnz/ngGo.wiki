@@ -63,7 +63,7 @@ The following theme properties are available and can be modified. Note that all 
 |vertical|Sub configuration for the vertical coordinates axis.|
 |horizontal|Sub configuration for the horizontal coordinates axis.|
 |_axis_.font|Font to use for the coordinate axis.|
-|_axis_.style|Style for the coordinate axis (e.g. numbers, kanji, letters) or a custom generator function).|
+|_axis_.style|Style for the coordinate axis (e.g. numbers, kanji, letters, zerobased, sgf) or a custom generator function).|
 |_axis_.inverse|Inverse the coordinates along this axis.|
 |_axis_.size|Size determination function for this axis.|
 
