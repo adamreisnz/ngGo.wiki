@@ -27,6 +27,8 @@ The following theme properties are available and can be modified. Note that all 
 |color|The shadow color.|
 |size|The shadow size.|
 |blur|The shadow blur size.|
+|offsetX|Offset in X direction.|
+|offsetY|Offset in Y direction.|
 
 #### Markup
 |Property|Description|
