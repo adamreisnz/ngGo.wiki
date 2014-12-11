@@ -16,16 +16,11 @@ The following player settings are available.
 |tool|move|Sets the initial player tool to activate.|
 |arrow_keys_navigation|true|Enable or disable arrow keys navigation.|
 |scroll_wheel_navigation|true|Enable or disable scroll wheel navigation.|
+|auto_play_delay|1000|Delay in ms between auto-play moves.|
 |last_move_marker|last|The markup type to use for marking the last move, or empty for none.|
 |variation_markup|true|Show or hide variation markup on the board.|
 |variation_children|true|Show variations of successor nodes.|
 |variation_siblings|false|Show variations to current node.|
-
-#### Replay mode
-
-|Setting|Default|Description|
-|---------|-----|-----------|
-|replay_auto_play_delay|1000|Delay in ms between replay mode auto-play moves.|
 
 #### Demo mode
 
