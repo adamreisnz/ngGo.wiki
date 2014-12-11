@@ -31,7 +31,7 @@ The following player settings are available.
 
 |Setting|Default|Description|
 |---------|-----|-----------|
-|demo_auto_process|true|Auto start/stop the demo when instructions are found in a node.|
+|demo_auto_start|true|Auto start the demo when instructions are found in a node.|
 
 #### Solve mode
 
