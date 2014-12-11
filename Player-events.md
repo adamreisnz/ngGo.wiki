@@ -18,6 +18,7 @@ The following player events are available to listen to:
 |boardReady|all|Board|Fires when a board has been set in the player.|
 |boardUpdate|all|GameNode|Fires when the board was updated with new data.|
 |pathChange|all|GameNode|Fires when the game path has changed.|
+|reachedNode._node-name_|all|GameNode|Fires when a named node is reached.|
 |movePassed|all|GameNode|Fires when a pass move is detected in the node.|
 |scoreCalculated|all|GameScore|Fires when the game score has been calculated.|
 |solutionFound|solve|GameNode|Fires when a correct solution is found.|
