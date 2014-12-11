@@ -24,10 +24,8 @@ The following player events are available to listen to:
 |solutionFound|solve|GameNode|Fires when a correct solution is found.|
 |solutionWrong|solve|GameNode|Fires when a wrong solution is found.|
 |solutionOffPath|solve|GameNode|Fires when the user has gone off-path.|
-|demoStarting|demo|GameNode|Fires when a demo (sequence auto-play) is about to start.|
-|demoStarted|demo|GameNode|Fires when a demo has started.|
-|demoStopping|demo|GameNode|Fires when a demo is about to stop.|
-|demoStopped|demo|GameNode|Fires when a demo has stopped.|
+|autoPlayStarted|replay|GameNode|Fires when auto-play has started.|
+|autoPlayStopped|replay|GameNode|Fires when auto-play has stopped.|
 
 ## Listening for events
 To register a new event listener, use the `on` method of the player and specify the event and a callback function. Optionally, you can also restrict the event to a certain player mode and specify the scope to listen on.
