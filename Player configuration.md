@@ -27,6 +27,12 @@ The following player settings are available.
 |---------|-----|-----------|
 |replay_auto_play_delay|1000|Delay in ms between replay mode auto-play moves.|
 
+#### Demo mode
+
+|Setting|Default|Description|
+|---------|-----|-----------|
+|demo_auto_start|true|Auto start/stop the demo when instructions are found in a node.|
+
 #### Solve mode
 
 |Setting|Default|Description|
