@@ -20,7 +20,6 @@ The following player settings are available.
 |variation_markup|true|Show or hide variation markup on the board.|
 |variation_children|true|Show variations of successor nodes.|
 |variation_siblings|false|Show variations to current node.|
-|solution_paths|false|Show or hide solution paths on the board when in solve mode.|
 
 #### Replay mode
 
@@ -32,6 +31,8 @@ The following player settings are available.
 
 |Setting|Default|Description|
 |---------|-----|-----------|
+|solution_paths|false|Show or hide solution paths on the board when in solve mode.|
+|problem_player_color|1|Set the problem player color.|
 |solve_auto_play|true|Use auto-play in solve mode for opponent moves.|
 |solve_auto_play_delay|500|Delay in ms between solve mode auto-play moves.|
 
