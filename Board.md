@@ -53,8 +53,8 @@ angular.module('MyApp')
     .controller('MyController', function($scope, Board) {
 
     //Create board in local variable
-    var board = new Board(9);
-    board.add('markup', 5, 5, 'triangle');
+    var board = new Board({width: 9, height: 9});
+    board.add('markup', 4, 4, 'triangle');
 
     //Supply it via a scope function
     $scope.Board = function() {
