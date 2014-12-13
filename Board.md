@@ -81,20 +81,16 @@ angular.module('MyApp')
     //Prepare board container
     $scope.Boards = [];
 
-    //Create some 5x5 board instances
-    var board1 = new Board(5),
-        board2 = new Board(5),
-        board3 = new Board(5);
-
-    //Add some stones
-    board1.add('stones', 1, 1, StoneColor.B);
-    board2.add('stones', 2, 2, StoneColor.W);
-    board3.add('stones', 3, 3, StoneColor.B);
-
-    //Push to scope
-    $scope.Boards.push(board1);
-    $scope.Boards.push(board2);
-    $scope.Boards.push(board3);
+    //Create some 9x9 board instances
+    for (i = 0; i < 5; i++) {
+        var board = new Board({width: 9, height: 9});
+        for (j = 0; j <= 25; j++) {
+            var x = Math.floor(Math.random() * 9),
+                y = Math.floor(Math.random() * 9);
+            board.add('stones', x, y, j%2 ? StoneColor.B : StoneColor.W);
+        }
+        $scope.Boards.push(board);
+    }
 });
 ````
 
