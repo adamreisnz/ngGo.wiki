@@ -19,7 +19,7 @@ This will automatically create a new board instance in the isolate scope of the 
 #### Static vs. dynamic boards
 The board directive can create both static or dynamic boards. Static boards only draw grid, stones and markup layers and do draw the shadows, score and hover layers. In addition, static boards only create one 2d canvas and all layers draw their content onto that canvas.
 
-To define a board as static, simply provide a `static` attribute with a trueish value:
+To define a board as static, simply set the `static` attribute to `true`:
 
 ````html
 <board static="true"></board>
