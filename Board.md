@@ -46,7 +46,22 @@ angular.module('MyApp')
 });
 ````
 
-The directive will evaluate the expression given in the `instance` attribute on the parent scope in order to try and obtain a board instance. This is useful when you have a pre-existing Board instance that you want to use or when drawing multiple boards.
+The directive will evaluate the expression given in the `instance` attribute on the parent scope in order to try and obtain a board instance. This means you can also specify a function to evaluate:
+
+````javascript
+angular.module('MyApp')
+    .controller('MyController', function($scope, Board) {
+
+    //Create board in local variable
+    var board = new Board(9);
+    board.add('markup', 5, 5, 'triangle');
+
+    //Supply it via a scope function
+    $scope.Board = function() {
+        return board;
+    }
+});
+````
 
 ## Multiple boards
 You can create multiple static boards using for example `ng-repeat`. In your template, make sure you link the Board instances using the `Board` scope identifier:
