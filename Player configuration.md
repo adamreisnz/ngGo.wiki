@@ -32,7 +32,7 @@ The following player settings are available.
 |Setting|Default|Description|
 |---------|-----|-----------|
 |solution_paths|false|Show or hide solution paths on the board when in solve mode.|
-|problem_player_color|1|Set the problem player color.|
+|player_color|1|Set the player color.|
 |solve_auto_play|true|Use auto-play in solve mode for opponent moves.|
 |solve_auto_play_delay|500|Delay in ms between solve mode auto-play moves.|
 
@@ -51,6 +51,8 @@ angular.module('MyApp').config(function(
     });
 });
 ````
+
+You can provide settings for any of the player modes using just the PlayerProvider. If you need to explicitly change the default settings of the individual player modes, you can use their respective providers.
 
 ## Using attributes
 Using attributes, some of the player settings can be configured as follows:
