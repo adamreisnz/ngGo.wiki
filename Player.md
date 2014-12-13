@@ -16,7 +16,7 @@ The player has an associated directive which links the player HTML element to th
 </player>
 ````
 
-The player directive will take care of the rest and link the player to the encapsulated board.
+The board directive will link its Board instance to the Player automatically if it finds the Player in the parent scope.
 
 ## Interaction
 To interact with the player in your application controllers, simply load the Player class as a dependency and interact with it directly. To access the board instance the player is wrapped around, use `Player.board`:
