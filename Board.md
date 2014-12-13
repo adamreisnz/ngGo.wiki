@@ -25,7 +25,7 @@ To define a board as static, simply provide a `static` attribute with a trueish 
 <board static="true"></board>
 ````
 
-Use static boards when for example you need to display multiple boards on one page which don't need to be interacted with.
+Use static boards when you need to display one or more boards on the page which don't need to be interacted with.
 
 #### Using existing instances
 If you wish for the directive to use a specific pre-existing Board instance, you can specify it using the attribute `instance`:
