@@ -41,8 +41,8 @@ angular.module('MyApp')
     .controller('MyController', function($scope, Board) {
 
     //Instantiate a new 9x9 board for the directive
-    $scope.Board = new Board(9);
-    $scope.Board.add('markup', 5, 5, 'triangle');
+    $scope.Board = new Board({width: 9, height: 9});
+    $scope.Board.add('markup', 4, 4, 'triangle');
 });
 ````
 
