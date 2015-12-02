@@ -13,7 +13,7 @@ The following board settings are available:
 |section|{top:0,right:0,bottom:0,left:0}|Limits the display of the board to a particular section, by specifying how many rows or columns are to be hidden from each side.|
 |cutoff|[]|Grid cut-off on certain sides, e.g. ["top", "left"]. This setting does not actually change the size of the board that is being displayed. Instead, it only changes the way grid lines at the specified board sides are displayed, making them appear cut-off, as if the board is larger than what's being displayed.|
 |coordinates|false|Whether to display board grid coordinates.|
-|color_multiplier|1|Used to switch board colors, set to -1 to flip colors.|
+|colorMultiplier|1|Used to switch board colors, set to -1 to flip colors.|
 
 ## Using the BoardProvider
 Using the BoardProvider, any of the available board settings can be configured as follows:
