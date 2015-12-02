@@ -19,15 +19,13 @@ The following board settings are available:
 Using the BoardProvider, any of the available board settings can be configured as follows:
 
 ````javascript
-angular.module('MyApp').config(function(
-    BoardProvider
-) {
-        //Board configuration
-        BoardProvider.setConfig({
-            coordinates: true,
-            cutoff: ["right", "bottom"]
-        });
-    });
+angular.module('MyApp').config(function(BoardProvider) {
+
+  //Board configuration
+  BoardProvider.setConfig({
+    coordinates: true,
+    cutoff: ['right', 'bottom']
+  });
 });
 ````
 
@@ -88,10 +86,10 @@ Board.setCutoff();
 
 //Set the board section
 Board.setSection({
-    top: 5,
-    left: 5,
-    bottom: 0,
-    right: 0
+  top: 5,
+  left: 5,
+  bottom: 0,
+  right: 0
 });
 
 //Swap the colors or explicitly specify a multiplier
@@ -105,25 +103,25 @@ Board settings can also be specified in a game record, which, if loaded by the P
 ````javascript
 //Sample JGF data
 var jgf = {
-    "record": {
-        "application": "ngGo v3.0.4",
-        "version": 1,
-        "charset": "UTF-8"
-    },
-    "game": {
-        "type": "go",
-    },
+  "record": {
+    "application": "ngGo v3.0.4",
+    "version": 1,
+    "charset": "UTF-8"
+  },
+  "game": {
+    "type": "go",
+  },
 
-    //These are the board settings which will be processed
-    //by the player when the game data is loaded.
-    "board": {
-        "width": 8,
-        "height": 6,
-        "cutoff": ["right", "bottom"],
-        "coordinates": true,
-        "color_multiplier": -1
-    },
-    "tree": []
+  //These are the board settings which will be processed
+  //by the player when the game data is loaded.
+  "board": {
+    "width": 8,
+    "height": 6,
+    "cutoff": ["right", "bottom"],
+    "coordinates": true,
+    "color_multiplier": -1
+  },
+  "tree": []
 };
 
 //Load data
