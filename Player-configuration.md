@@ -14,41 +14,39 @@ The following player settings are available.
 |---------|-----|-----------|
 |mode|replay|Sets the initial player mode to the specified mode.|
 |tool|move|Sets the initial player tool to activate.|
-|arrow_keys_navigation|true|Enable or disable arrow keys navigation.|
-|scroll_wheel_navigation|true|Enable or disable scroll wheel navigation.|
-|last_move_marker|last|The markup type to use for marking the last move, or empty for none.|
-|variation_markup|true|Show or hide variation markup on the board.|
-|variation_children|true|Show variations of successor nodes.|
-|variation_siblings|false|Show variations to current node.|
+|arrowKeysNavigation|true|Enable or disable arrow keys navigation.|
+|scrollWheelNavigation|true|Enable or disable scroll wheel navigation.|
+|lastMoveMarker|last|The markup type to use for marking the last move, or empty for none.|
+|variationMarkup|true|Show or hide variation markup on the board.|
+|variationChildren|true|Show variations of successor nodes.|
+|variationSiblings|false|Show variations to current node.|
 
 #### Replay mode
 
 |Setting|Default|Description|
 |---------|-----|-----------|
-|auto_play_delay|1000|Delay in ms between auto-play moves.|
+|autoPlayDelay|1000|Delay in ms between auto-play moves.|
 
 #### Solve mode
 
 |Setting|Default|Description|
 |---------|-----|-----------|
-|solution_paths|false|Show or hide solution paths on the board when in solve mode.|
-|player_color|1|Set the player color.|
-|solve_auto_play|true|Use auto-play in solve mode for opponent moves.|
-|solve_auto_play_delay|500|Delay in ms between solve mode auto-play moves.|
+|solutionPaths|false|Show or hide solution paths on the board when in solve mode.|
+|playerColor|1|Set the player color.|
+|solveAutoPlay|true|Use auto-play in solve mode for opponent moves.|
+|solveAutoPlayDelay|500|Delay in ms between solve mode auto-play moves.|
 
 ## Using the PlayerProvider
 Using the PlayerProvider, any of the available player settings can be configured as follows:
 
 ````javascript
-angular.module('MyApp').config(function(
-    PlayerProvider
-) {
-        //Player configuration
-        PlayerProvider.setConfig({
-            solution_paths: true,
-            scroll_wheel_navigation: false
-        });
-    });
+angular.module('MyApp').config(function(PlayerProvider) {
+  
+  //Player configuration
+  PlayerProvider.setConfig({
+    solutionPaths: true,
+    scrollWheelNavigation: false
+  });
 });
 ````
 
@@ -59,7 +57,7 @@ Using attributes, some of the player settings can be configured as follows:
 
 ````html
 <player mode="replay" tool="move" variation-markup="true">
-	<board coordinates="true"></board>
+  <board coordinates="true"></board>
 </player>
 ````
 
@@ -71,9 +69,9 @@ The following settings can currently be set using attributes:
 |-------|---------|
 |mode|mode|
 |tool|tool|
-|last_move_marker|last-move-marker|
-|variation_markup|variation-markup|
-|solution_paths|solution-paths|
+|lastMoveMarker|last-move-marker|
+|variationMarkup|variation-markup|
+|solutionPaths|solution-paths|
 
 ## Using the player API
 Some configuration settings can be controlled in real-time using the player API:
