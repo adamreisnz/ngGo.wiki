@@ -58,7 +58,7 @@ The following settings can currently be set using attributes:
 |coordinates|coordinates|
 |width, height|size|
 |cutoff|cutoff|
-|color_multiplier|color-multiplier|
+|colorMultiplier|color-multiplier|
 
 Settings set via attributes will override default settings, as well as any settings passed when instancing the board.
 
